@@ -1,850 +1,909 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="j7N4EKQjh9NpQFnXBGQopLmSeJ8lLXxYPD2E3pndgNA" />
-  <meta name="description" content="MD Enterprises - Official Parent Corporate Gateway, Digital Ecosystem Directory, and Executive Portal." />
+  <title>Samad Expo — Central Digital Headquarters &amp; Instant Hosting Maison</title>
+  <meta name="description" content="Official digital headquarters of Samad Expo. Instant static website hosting, precision web utilities, and enterprise engineering solutions." />
   <link rel="canonical" href="https://sabirusmani077.github.io/samad-expo/" />
+  <link rel="icon" href="./public/images/primary-logo.png" />
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MD Enterprises - Corporate Digital Ecosystem & Admin Portal</title>
+  <meta property="og:title" content="Samad Expo — Digital Headquarters &amp; Hosting Maison" />
+  <meta property="og:description" content="An independent digital platform uniting instant cloud deployment, utility web software, and refined engineering." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="Samad Expo" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    :root {
+      --md-brand-primary: #1D1C1C;
+      --md-brand-accent: #C10016;
+      --md-brand-gold: #C8A464;
+      --font-heading: "Manrope", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", Times, serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 120px;
+      background: #FFFFFF;
+      color: #1D1C1C;
+      font-family: var(--font-body);
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      background: #FFFFFF;
+      color: #1D1C1C;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+
+    ::selection { background: #C10016; color: #FFFFFF; }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: var(--font-heading);
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+
+    .font-editorial-serif {
+      font-family: var(--font-cormorant);
     }
-    .cyan-gradient {
-      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+
+    .samad-hero-grid {
+      background-color: #0B0A0C;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(193, 0, 22, 0.14), transparent 65%),
+        linear-gradient(to right, rgba(200, 164, 100, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 164, 100, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
     }
+
+    .samad-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
+      border: 1px solid #E5DFD7;
+      color: #1D1C1C;
+      box-shadow: 0 18px 40px -18px rgba(29, 28, 28, 0.08), 0 2px 8px -2px rgba(29, 28, 28, 0.04);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .samad-card:hover {
+      border-color: #C10016;
+      box-shadow: 0 28px 58px -18px rgba(193, 0, 22, 0.14), 0 12px 26px -10px rgba(29, 28, 28, 0.1);
+    }
+
+    .samad-card-dark {
+      background: linear-gradient(160deg, #151215 0%, #0A080A 100%);
+      border: 1px solid rgba(200, 164, 100, 0.25);
+      color: #FFFFFF;
+      box-shadow: 0 24px 55px -16px rgba(0, 0, 0, 0.85);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .samad-card-dark:hover {
+      border-color: #C8A464;
+      box-shadow: 0 30px 65px -16px rgba(193, 0, 22, 0.25);
+    }
+
+    .btn-maison-light {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+    .btn-maison-light:hover {
+      background: #FFFFFF;
+      color: #1D1C1C;
+      border-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-3d-black {
+      background: transparent;
+      color: #1D1C1C;
+      border: 1px solid #1D1C1C;
+      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-3d-black:hover {
+      background: #1D1C1C;
+      border-color: #1D1C1C;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .card-3d-wrap {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-fade { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+<body data-site-theme="cartier-maison" class="relative min-h-screen flex flex-col bg-white text-[#1D1C1C] antialiased">
 
-  <!-- TOP GLOBAL SWITCHER BAR -->
-  <header class="sticky top-0 z-50 bg-slate-900/90 border-b border-slate-800 backdrop-blur px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-600 to-indigo-600 flex items-center justify-center font-extrabold text-xl text-white shadow-lg shadow-amber-500/20">
-        MD
+  <!-- ========================================================
+       STICKY MAISON HEADER
+       ======================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E5DFD7]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Left Utility Links (Desktop) -->
+      <div class="hidden lg:flex items-center gap-5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#595959] min-w-[200px]">
+        <span>Agra &middot; India</span>
+        <a href="https://samad-expo.vercel.app/contact" class="hover:text-[#C10016] transition">Contact Us</a>
+        <a href="#services" class="hover:text-[#C10016] transition">Services</a>
       </div>
-      <div>
-        <div class="font-extrabold text-lg tracking-wider text-white flex items-center gap-2">
-          MD ENTERPRISES
-          <span class="text-[11px] font-semibold tracking-normal uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">HQ</span>
-        </div>
-        <p class="text-xs text-slate-400">Parent Corporate & Central Digital Gateway</p>
-      </div>
-    </div>
 
-    <!-- PAGE VIEW NAVIGATION TABS -->
-    <nav class="flex items-center p-1 bg-slate-800/80 rounded-xl border border-slate-700/60 overflow-x-auto">
-      <button onclick="switchTab('homepage')" id="tab-homepage" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm">
-        🏠 Homepage
-      </button>
-      <button onclick="switchTab('ecosystem')" id="tab-ecosystem" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
-        🌐 Digital Ecosystem
-      </button>
-      <button onclick="switchTab('divisions')" id="tab-divisions" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
-        🏢 Business Divisions
-      </button>
-      <button onclick="switchTab('founder')" id="tab-founder" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
-        👤 Founder & Leadership
-      </button>
-      <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
-        ⚡ Admin Control Panel
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      </button>
-    </nav>
-
-    <!-- ACTIONS -->
-    <div class="flex items-center gap-3">
-      <span class="text-xs text-slate-400 hidden sm:inline">Status: <span class="text-emerald-400 font-medium">All Systems Live</span></span>
-      <button onclick="switchTab('admin')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5">
-        Admin Login &rarr;
-      </button>
-    </div>
-  </header>
-
-  <!-- ========================================== -->
-  <!-- PAGE 1: HOMEPAGE -->
-  <!-- ========================================== -->
-  <main id="page-homepage" class="page-view flex-1">
-    <!-- HERO SECTION -->
-    <section class="relative overflow-hidden py-20 px-6 sm:px-12 lg:px-20 border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.08),transparent_50%)]"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(99,102,241,0.08),transparent_50%)]"></div>
-
-      <div class="max-w-6xl mx-auto relative z-10 text-center">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-medium text-amber-400 mb-6">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span> Official Corporate Portal & Central Ecosystem
-        </div>
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-          Pioneering Multi-Industry Innovation & <br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-indigo-400">
-            Central Digital Headquarters
-          </span>
-        </h1>
-        <p class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-          MD Enterprises is the parent brand, central leadership, and operational umbrella governing our entire portfolio of independent digital platforms, technology products, specialized business divisions, and enterprise services.
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
-          <button onclick="switchTab('ecosystem')" class="px-7 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/25 flex items-center gap-2">
-            Explore Digital Ecosystem &rarr;
-          </button>
-          <button onclick="switchTab('divisions')" class="px-7 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition">
-            Our Business Divisions
-          </button>
-        </div>
-
-        <!-- STATS BAR -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-          <div class="border-r border-slate-800 last:border-none">
-            <div class="text-3xl font-extrabold text-amber-400">24+</div>
-            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Connected Websites</div>
-          </div>
-          <div class="border-r border-slate-800 last:border-none">
-            <div class="text-3xl font-extrabold text-indigo-400">4</div>
-            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Business Divisions</div>
-          </div>
-          <div class="border-r border-slate-800 last:border-none">
-            <div class="text-3xl font-extrabold text-emerald-400">10M+</div>
-            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Audience Reach</div>
-          </div>
-          <div>
-            <div class="text-3xl font-extrabold text-white">99.9%</div>
-            <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Uptime Reliability</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHO WE ARE SECTION -->
-    <section class="py-16 px-6 sm:px-12 lg:px-20 max-w-6xl mx-auto">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Corporate Profile</span>
-          <h2 class="text-3xl font-bold text-white mt-2 mb-4">Empowering Independent Ventures Under One Unified Vision</h2>
-          <p class="text-sm text-slate-300 leading-relaxed mb-4">
-            MD Enterprises serves a dual purpose: establishing a benchmark corporate identity while orchestrating an ever-expanding ecosystem of digital platforms. Each platform maintains its unique brand identity, domain, and focus, backed by the parent company's resources, infrastructure, and leadership.
-          </p>
-          <div class="space-y-3">
-            <div class="flex items-start gap-3">
-              <div class="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs mt-0.5">✓</div>
-              <p class="text-xs text-slate-300"><strong class="text-white">Central Ownership & Governance:</strong> Unified legal, strategic, and financial backbone.</p>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs mt-0.5">✓</div>
-              <p class="text-xs text-slate-300"><strong class="text-white">Independent Brand Autonomy:</strong> Individual platforms maintain distinct layouts and identities.</p>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs mt-0.5">✓</div>
-              <p class="text-xs text-slate-300"><strong class="text-white">Scalable Architecture:</strong> Engineered to seamlessly support 100+ platforms.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 rounded-2xl border border-slate-700/80 shadow-xl relative">
-          <div class="text-xs uppercase tracking-widest text-indigo-400 font-bold mb-4">Architecture Blueprint</div>
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between">
-              <span class="text-sm font-bold text-amber-400">MD ENTERPRISES (Parent HQ)</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Tier 1</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pl-4 border-l-2 border-slate-700">
-              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs">
-                <div class="font-bold text-white">Digital Ecosystem</div>
-                <div class="text-[11px] text-slate-400 mt-1">24 Web Properties & Apps</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs">
-                <div class="font-bold text-white">Business Divisions</div>
-                <div class="text-[11px] text-slate-400 mt-1">4 Operational Verticals</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs">
-                <div class="font-bold text-white">Central Admin Panel</div>
-                <div class="text-[11px] text-slate-400 mt-1">Unified Content & Analytics</div>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs">
-                <div class="font-bold text-white">Founder Leadership</div>
-                <div class="text-[11px] text-slate-400 mt-1">Sabir Khan & Executive Board</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BUSINESS DIVISIONS PREVIEW -->
-    <section class="py-16 px-6 sm:px-12 lg:px-20 bg-slate-900/40 border-y border-slate-800">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Core Divisions</span>
-            <h2 class="text-3xl font-bold text-white mt-1">Strategic Business Verticals</h2>
-          </div>
-          <button onclick="switchTab('divisions')" class="text-xs text-amber-400 hover:text-amber-300 font-semibold">View All 4 Divisions &rarr;</button>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition">
-            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center text-xl mb-4">💻</div>
-            <h3 class="font-bold text-base text-white">Technology & SaaS</h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Developing proprietary web applications, developer utilities, and AI-enabled productivity software.</p>
-            <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-amber-400 font-semibold">8 Active Platforms</div>
-          </div>
-
-          <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-indigo-500/40 transition">
-            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-xl mb-4">🛍️</div>
-            <h3 class="font-bold text-base text-white">E-Commerce & Retail</h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Multi-brand digital storefronts, supply chain logistics, and direct-to-consumer digital merchandising.</p>
-            <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-indigo-400 font-semibold">5 Active Platforms</div>
-          </div>
-
-          <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center text-xl mb-4">🎬</div>
-            <h3 class="font-bold text-base text-white">Media & Content</h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">YouTube broadcast network (Sabir Usmani Vlogs), digital publications, video production, and social channels.</p>
-            <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-cyan-400 font-semibold">6 Digital Channels</div>
-          </div>
-
-          <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-xl mb-4">⚙️</div>
-            <h3 class="font-bold text-base text-white">Enterprise Services</h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Consulting, custom enterprise engineering, cloud deployment architectures, and digital scaling services.</p>
-            <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] text-emerald-400 font-semibold">5 Active Verticals</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIGITAL ECOSYSTEM GATEWAY HIGHLIGHT -->
-    <section class="py-16 px-6 sm:px-12 lg:px-20 max-w-6xl mx-auto">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Central Gateway</span>
-          <h2 class="text-3xl font-bold text-white mt-1">Our Digital Ecosystem</h2>
-          <p class="text-xs text-slate-400 mt-1">Direct directory access to all web platforms operating under MD Enterprises.</p>
-        </div>
-        <button onclick="switchTab('ecosystem')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700">
-          Open Full Directory (24) &rarr;
+      <!-- Mobile Menu Toggle -->
+      <div class="flex lg:hidden items-center">
+        <button type="button" id="mobileMenuBtn" aria-label="Open menu" class="p-2 text-[#1D1C1C] hover:text-[#C10016] transition cursor-pointer">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- SAMPLE PLATFORM CARDS -->
-      <div class="grid sm:grid-cols-3 gap-6">
-        <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">● Live</span>
-              <span class="text-[11px] text-slate-400">Web App</span>
-            </div>
-            <h4 class="font-bold text-lg text-white">MDK Convertor</h4>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">High-performance media and file format conversion utility running directly in browser.</p>
-            <div class="mt-3 text-[11px] text-slate-400">Division: <span class="text-slate-200">Technology & SaaS</span></div>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-slate-400">sabirusmani077.github.io</span>
-            <a href="https://sabirusmani077.github.io/MDK-Convertor/" target="_blank" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">Visit &rarr;</a>
-          </div>
+      <!-- Centered Editorial Wordmark -->
+      <a href="#top" aria-label="Samad Expo Home" class="group flex items-center gap-2.5 shrink-0">
+        <img src="./public/images/primary-logo.png" alt="Samad Expo Emblem" class="h-7 w-7 object-contain opacity-90 group-hover:opacity-100 transition" />
+        <span class="font-editorial-serif italic text-2xl sm:text-[1.95rem] leading-none text-[#1D1C1C] tracking-tight group-hover:text-[#C10016] transition-colors">
+          Samad Expo
+        </span>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center justify-end gap-3 min-w-0 lg:min-w-[200px]">
+        <a href="#live-tools" aria-label="Public Directory" title="Public Directory" class="hidden sm:inline-flex p-1.5 text-[#1D1C1C] hover:text-[#C10016] transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </a>
+        <a href="https://samad-expo.vercel.app/login" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#1D1C1C] bg-white hover:bg-[#1D1C1C] hover:text-white text-[10px] font-bold uppercase tracking-[0.18em] transition">
+          Console
+        </a>
+      </div>
+    </div>
+
+    <!-- Desktop Centered Navigation Row -->
+    <div class="hidden lg:block border-t border-[#F0EBE4] bg-white">
+      <nav aria-label="Main Navigation" class="mx-auto max-w-7xl px-6 h-11 flex items-center justify-center gap-7">
+        <a href="#top" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#C10016] border-b border-[#C10016]">Home</a>
+        <a href="https://samad-expo.vercel.app/dashboard" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">Hosting Console</a>
+        <a href="#live-tools" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">Live Tools</a>
+        <a href="#services" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">Services</a>
+        <a href="https://samad-expo.vercel.app/portfolio" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">Portfolio</a>
+        <a href="#about" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">The Maison</a>
+        <a href="https://samad-expo.vercel.app/blog" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">News</a>
+        <a href="https://samad-expo.vercel.app/faq" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">FAQ</a>
+      </nav>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-[#E5DFD7] bg-white px-6 py-5 space-y-3 text-xs font-bold uppercase tracking-[0.18em]">
+      <a href="#top" class="block py-1.5 text-[#C10016]">Home</a>
+      <a href="https://samad-expo.vercel.app/dashboard" class="block py-1.5 text-[#1D1C1C]">Hosting Console</a>
+      <a href="#live-tools" class="block py-1.5 text-[#1D1C1C]">Live Tools</a>
+      <a href="#services" class="block py-1.5 text-[#1D1C1C]">Services</a>
+      <a href="#about" class="block py-1.5 text-[#1D1C1C]">The Maison</a>
+      <a href="https://samad-expo.vercel.app/contact" class="block py-1.5 text-[#1D1C1C]">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- Left-Edge Scroll Progress Track -->
+  <div aria-hidden="true" class="pointer-events-none fixed left-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-1.5">
+    <div class="relative h-44 w-4 flex justify-center">
+      <div class="h-full border-l border-dashed border-[#C8A464]/60"></div>
+      <div id="scrollDot" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-[1.5px] border-[#C10016] bg-white transition-all duration-150" style="top: 0%;"></div>
+      <span class="absolute top-[25%] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C8A464]"></span>
+      <span class="absolute top-[60%] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C8A464]"></span>
+    </div>
+  </div>
+
+  <main id="top" class="flex-1">
+    <!-- ========================================================
+         1. NOCTURNAL CAMPAIGN HERO — INSTANT WEBSITE HOSTING
+         ======================================================== -->
+    <section class="relative isolate overflow-hidden samad-hero-grid min-h-[82vh] flex flex-col justify-end pb-14 sm:pb-20 pt-24 text-white text-center">
+      <div id="threeHero" class="absolute inset-0 w-full h-full z-0 opacity-95 pointer-events-none"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080A] via-[#09080A]/35 to-transparent z-[1]"></div>
+
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
+        <div class="hero-fade text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.36em] text-[#C8A464]">
+          Maison Samad Expo &middot; Agra, India
         </div>
 
-        <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">● Live</span>
-              <span class="text-[11px] text-slate-400">Digital Media</span>
-            </div>
-            <h4 class="font-bold text-lg text-white">Sabir Usmani Vlogs</h4>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Travel, storytelling, and culture exploration network with active international audience.</p>
-            <div class="mt-3 text-[11px] text-slate-400">Division: <span class="text-slate-200">Media & Content</span></div>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-slate-400">youtube.com/@sabirusmani07</span>
-            <a href="https://youtube.com/@sabirusmani07" target="_blank" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">Visit &rarr;</a>
-          </div>
+        <h1 class="hero-fade text-3xl sm:text-5xl lg:text-[3.5rem] font-bold uppercase tracking-[0.16em] leading-tight text-white">
+          Instant Website Hosting
+        </h1>
+
+        <p class="hero-fade font-editorial-serif italic text-lg sm:text-xl text-zinc-200 max-w-xl mx-auto leading-relaxed">
+          To deliver lightning-fast, zero-hassle website deployment alongside beautifully engineered web applications that solve real everyday problems.
+        </p>
+
+        <div class="hero-fade pt-3 flex flex-wrap items-center justify-center gap-6">
+          <a href="https://samad-expo.vercel.app/dashboard" class="btn-maison-light px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.24em]">
+            Discover Hosting
+          </a>
+          <a href="#live-tools" class="font-editorial-serif italic text-base text-white border-b border-white/60 hover:border-[#C8A464] hover:text-[#E5C78E] pb-0.5 transition">
+            Explore Creations
+          </a>
+          <a href="https://samad-expo.vercel.app/login" class="font-editorial-serif italic text-base text-zinc-300 border-b border-transparent hover:border-white hover:text-white pb-0.5 transition">
+            Console Sign In
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. FULL-BLEED EDITORIAL SHOWCASE — BAS-RELIEF CURSOR GOLD REVEAL
+         ======================================================== -->
+    <section id="cursorShowcase" class="relative isolate overflow-hidden bg-[#130508] min-h-[68vh] flex flex-col justify-end py-16 sm:py-20 text-white text-center border-t border-[#C8A464]/20">
+      <div id="threeDark" class="absolute inset-0 w-full h-full z-0 opacity-85 pointer-events-none"></div>
+      <div id="cursorGlow" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-500" style="opacity:0.35;background:radial-gradient(280px circle at 50% 50%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%);"></div>
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(193,0,22,0.18),rgba(10,8,10,0.88)_74%)] z-[1]"></div>
+
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
+        <div class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">
+          Curated Web Software &middot; Move Cursor to Reveal
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white">
+          Precision Digital Utilities
+        </h2>
+        <p class="font-editorial-serif italic text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto">
+          Browser-native calculators, file converters, and fast utility applications built with clean engineering and effortless execution.
+        </p>
+        <div class="pt-2">
+          <a href="https://samad-expo.vercel.app/websites" class="btn-maison-light inline-block px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.24em]">
+            Discover Utilities
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. PURE GALLERY WHITE BAND — THE MAISON & CORE VALUES
+         ======================================================== -->
+    <section id="about" class="py-20 sm:py-28 bg-white border-b border-[#E5DFD7]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-16">
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <div class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C10016]">La Maison</div>
+          <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">About Samad Expo</h2>
+          <p class="font-editorial-serif italic text-base sm:text-lg text-[#595959] leading-relaxed">
+            Established in Bodla, Agra, Samad Expo started as an independent web engineering initiative and has grown into a versatile technology platform providing multi-user static website hosting, digital utilities, and custom software development.
+          </p>
         </div>
 
-        <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">▲ Upcoming</span>
-              <span class="text-[11px] text-slate-400">E-Commerce</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+            <div class="space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">01 &middot; Principle</div>
+              <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Practical Innovation</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Building practical web tools and deployment engines that solve real problems with zero friction.</p>
             </div>
-            <h4 class="font-bold text-lg text-white">MD Global Store</h4>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Next-generation direct-to-consumer e-commerce marketplace integrating global distribution.</p>
-            <div class="mt-3 text-[11px] text-slate-400">Division: <span class="text-slate-200">E-Commerce</span></div>
+            <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
-          <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <span class="text-xs text-slate-400">mdenterprises.global</span>
-            <span class="text-xs text-amber-400 font-semibold">Coming Soon</span>
+
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+            <div class="space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">02 &middot; Principle</div>
+              <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Reliability &amp; Uptime</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Ensuring fast global CDN routing, secure isolated sandboxes, and high platform availability.</p>
+            </div>
+            <div class="h-[1px] w-10 bg-[#C8A464]"></div>
+          </div>
+
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+            <div class="space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">03 &middot; Principle</div>
+              <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Simplicity &amp; Speed</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Eliminating deployment complexity with 1-click ZIP upload, real-time preview, and instant URLs.</p>
+            </div>
+            <div class="h-[1px] w-10 bg-[#C8A464]"></div>
+          </div>
+
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+            <div class="space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">04 &middot; Principle</div>
+              <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Transparent Governance</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Clear engineering standards, verified credentials, and honest platform metrics without marketing fluff.</p>
+            </div>
+            <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-12 px-6 sm:px-12 lg:px-20 text-xs text-slate-400">
-      <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-6">
-        <div>
-          <div class="font-extrabold text-white text-base">MD ENTERPRISES</div>
-          <p class="mt-1">Central Corporate Headquarters & Digital Ecosystem Controller.</p>
-        </div>
-        <div class="flex items-center gap-6">
-          <a href="#" class="hover:text-white">Privacy Policy</a>
-          <a href="#" class="hover:text-white">Terms & Conditions</a>
-          <a href="#" class="hover:text-white">Disclaimer</a>
-          <a href="#" class="hover:text-white">Contact Corporate</a>
-        </div>
-        <div class="text-slate-400">
-          © 2026 MD Enterprises. All rights reserved.
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <!-- ========================================== -->
-  <!-- PAGE 2: DIGITAL ECOSYSTEM DIRECTORY -->
-  <!-- ========================================== -->
-  <main id="page-ecosystem" class="page-view flex-1 hidden p-6 sm:p-10 max-w-7xl mx-auto w-full">
-    <div class="mb-8">
-      <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Central Gateway</span>
-      <h1 class="text-3xl font-extrabold text-white mt-1">Our Digital Ecosystem Directory</h1>
-      <p class="text-sm text-slate-400 mt-1">Browse, search, and navigate across all official web applications, corporate platforms, and services owned by MD Enterprises.</p>
-    </div>
-
-    <!-- SEARCH & FILTER BAR -->
-    <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 mb-8 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex-1 min-w-[240px]">
-        <input type="text" id="ecosystem-search" oninput="filterEcosystem()" placeholder="Search platform by name, keyword, or division..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="setFilter('all')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">All (24)</button>
-        <button onclick="setFilter('live')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Live (18)</button>
-        <button onclick="setFilter('upcoming')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Upcoming (4)</button>
-        <button onclick="setFilter('beta')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Beta / Dev (2)</button>
-      </div>
-    </div>
-
-    <!-- DIRECTORY GRID -->
-    <div id="ecosystem-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Item 1 -->
-      <div class="eco-card bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-category="live">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">● Live</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Technology</span>
-          </div>
-          <h3 class="font-bold text-lg text-white">Self-Portfolio Hub</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Official personal portfolio showcasing projects, full-stack achievements, and technical credentials.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Division: Tech</span>
-          <a href="https://sabirusmani077.github.io/Self-Portfolio-/" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">Launch Platform &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Item 2 -->
-      <div class="eco-card bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-category="live">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">● Live</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Utility</span>
-          </div>
-          <h3 class="font-bold text-lg text-white">Age Calculator Suite</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Precision chronological and date calculation web tool built with optimized client-side algorithms.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Division: Tech</span>
-          <a href="https://sabirusmani077.github.io/Age-calculator/" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">Launch Platform &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Item 3 -->
-      <div class="eco-card bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-category="live">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">● Live</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Media</span>
-          </div>
-          <h3 class="font-bold text-lg text-white">Sabir Usmani Vlogs</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Digital media production channel featuring travel exploration, cultural documentation, and lifestyle narratives.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Division: Media</span>
-          <a href="https://youtube.com/@sabirusmani07" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">Launch Platform &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Item 4 -->
-      <div class="eco-card bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-category="upcoming">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">▲ Upcoming</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Enterprise</span>
-          </div>
-          <h3 class="font-bold text-lg text-white">MD Enterprise CRM</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Centralized customer relationship management system unifying customer inquiries across all properties.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Division: SaaS</span>
-          <span class="px-3 py-1 rounded bg-slate-800 text-amber-400 font-semibold">Q2 2026</span>
-        </div>
-      </div>
-
-      <!-- Item 5 -->
-      <div class="eco-card bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-category="beta">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">⚙ Beta</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">SaaS</span>
-          </div>
-          <h3 class="font-bold text-lg text-white">MD Analytics Engine</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Cross-network visitor telemetry and real-time behavioral analytics dashboard for all digital properties.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Division: SaaS</span>
-          <span class="px-3 py-1 rounded bg-slate-800 text-indigo-400 font-semibold">Internal Testing</span>
-        </div>
-      </div>
-
-      <!-- Item 6 -->
-      <div class="eco-card bg-slate-900 rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-category="live">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">● Live</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Social</span>
-          </div>
-          <h3 class="font-bold text-lg text-white">Anahs Usmani Brand</h3>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Digital presence and social community channel reaching thousands across modern media platforms.</p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-400">Division: Media</span>
-          <a href="#" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">Launch Platform &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- ========================================== -->
-  <!-- PAGE 3: BUSINESS DIVISIONS -->
-  <!-- ========================================== -->
-  <main id="page-divisions" class="page-view flex-1 hidden p-6 sm:p-10 max-w-7xl mx-auto w-full">
-    <div class="mb-10">
-      <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Organizational Structure</span>
-      <h1 class="text-3xl font-extrabold text-white mt-1">Our Business Divisions</h1>
-      <p class="text-sm text-slate-400 mt-1">Each division operates autonomously while drawing strategic power and infrastructure from MD Enterprises.</p>
-    </div>
-
-    <div class="space-y-8">
-      <!-- Division 1 -->
-      <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800">
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center justify-center text-2xl font-bold">
-              💻
-            </div>
-            <div>
-              <h2 class="text-2xl font-bold text-white">Technology & Digital Products Division</h2>
-              <p class="text-xs text-amber-400 font-semibold mt-0.5">8 Connected Platforms • Founded 2023</p>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold">Active Division</span>
-        </div>
-        <p class="text-sm text-slate-300 leading-relaxed max-w-4xl">
-          The core innovation engine of MD Enterprises, responsible for engineering scalable web applications, cross-platform software utilities, AI automation pipelines, and developer tooling.
-        </p>
-        <div class="mt-6 grid sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800">
-          <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-            <div class="text-xs text-slate-400">Key Offerings</div>
-            <div class="text-sm font-semibold text-white mt-1">SaaS, Utilities, Web Apps</div>
-          </div>
-          <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-            <div class="text-xs text-slate-400">Division Head</div>
-            <div class="text-sm font-semibold text-white mt-1">Sabir Khan (Founder)</div>
-          </div>
-          <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-            <div class="text-xs text-slate-400">Expansion Roadmap</div>
-            <div class="text-sm font-semibold text-white mt-1">Cloud Native AI Platforms</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Division 2 -->
-      <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800">
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-2xl font-bold">
-              🛍️
-            </div>
-            <div>
-              <h2 class="text-2xl font-bold text-white">E-Commerce & Digital Merchandising</h2>
-              <p class="text-xs text-indigo-400 font-semibold mt-0.5">5 Connected Storefronts</p>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold">Active Division</span>
-        </div>
-        <p class="text-sm text-slate-300 leading-relaxed max-w-4xl">
-          Managing specialized e-commerce web properties, digital consumer products, payment integrations, and direct consumer retail channels.
-        </p>
-      </div>
-
-      <!-- Division 3 -->
-      <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800">
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 flex items-center justify-center text-2xl font-bold">
-              🎬
-            </div>
-            <div>
-              <h2 class="text-2xl font-bold text-white">Media, Entertainment & Content Network</h2>
-              <p class="text-xs text-cyan-400 font-semibold mt-0.5">6 Active Channels</p>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold">Active Division</span>
-        </div>
-        <p class="text-sm text-slate-300 leading-relaxed max-w-4xl">
-          Content creation, social media influence, travel video vlogging, community outreach, and brand sponsorship operations.
-        </p>
-      </div>
-    </div>
-  </main>
-
-  <!-- ========================================== -->
-  <!-- PAGE 4: FOUNDER & LEADERSHIP -->
-  <!-- ========================================== -->
-  <main id="page-founder" class="page-view flex-1 hidden p-6 sm:p-10 max-w-6xl mx-auto w-full">
-    <div class="mb-10 text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Executive Leadership</span>
-      <h1 class="text-4xl font-extrabold text-white mt-1">Vision, Purpose & Stewardship</h1>
-      <p class="text-sm text-slate-400 mt-2">Meet the leadership driving the strategic vision, ethical governance, and expansion of MD Enterprises.</p>
-    </div>
-
-    <!-- FOUNDER PROFILE CARD -->
-    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl mb-12">
-      <div class="grid md:grid-cols-3 gap-8 items-center">
-        <!-- Photo placeholder -->
-        <div class="text-center md:text-left">
-          <div class="w-48 h-48 mx-auto md:mx-0 rounded-2xl bg-gradient-to-tr from-amber-600 via-indigo-600 to-slate-800 p-1 shadow-2xl">
-            <div class="w-full h-full rounded-xl bg-slate-950 flex flex-col items-center justify-center text-center p-4">
-              <span class="text-5xl mb-2">👔</span>
-              <div class="font-bold text-white text-base">Sabir Khan</div>
-              <div class="text-xs text-amber-400">Founder & CEO</div>
-            </div>
-          </div>
-          <div class="mt-4 flex items-center justify-center md:justify-start gap-3">
-            <a href="https://github.com/Sabirusmani077" target="_blank" class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300 hover:text-white">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300 hover:text-white">LinkedIn</a>
-            <a href="https://youtube.com/@sabirusmani07" target="_blank" class="px-2.5 py-1 rounded bg-slate-800 text-xs text-slate-300 hover:text-white">YouTube</a>
-          </div>
-        </div>
-
-        <!-- Bio & Founder Message -->
-        <div class="md:col-span-2 space-y-4">
-          <div class="inline-block px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold">
-            Founder's Official Statement
-          </div>
-          <h2 class="text-2xl font-bold text-white">"Building Digital Ecosystems Where Each Venture Shines Independently"</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            "When MD Enterprises was founded, the goal was not simply to create another company, but to establish a robust foundation for building, launching, and managing a wide network of digital products. We believe in providing each platform its unique voice, identity, and creative freedom, while empowering it with centralized infrastructure, technological agility, and high ethical standards."
+    <!-- ========================================================
+         4. OUR CREATIONS — BOUTIQUE SHOWCASE (#live-tools)
+         ======================================================== -->
+    <section id="live-tools" class="py-20 sm:py-28 bg-[#FAF7F2] border-b border-[#E5DFD7]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <div class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C10016]">Digital Catalogue</div>
+          <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">Our Creations</h2>
+          <p class="font-editorial-serif italic text-base sm:text-lg text-[#595959]">
+            Explore live digital tools and public deployments curated across the Samad Expo cloud network.
           </p>
+        </div>
 
-          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800">
-            <div>
-              <div class="text-xs font-bold text-white">Leadership Philosophy</div>
-              <p class="text-xs text-slate-400 mt-0.5">Empowering innovation through modular autonomy and rigorous execution.</p>
+        <!-- Filter Bar & Search -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#E5DFD7] pb-5">
+          <div id="categoryTabs" class="flex flex-wrap items-center justify-center md:justify-start gap-6"></div>
+          <div class="w-full md:w-64 relative">
+            <svg class="w-3.5 h-3.5 text-[#595959] absolute left-1 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="toolSearch" placeholder="Filter platforms..." class="w-full pl-7 pr-2 py-1.5 bg-transparent border-b border-[#D5CEC5] focus:border-[#1D1C1C] font-editorial-serif italic text-sm text-[#1D1C1C] placeholder:text-[#888178] outline-none" />
+          </div>
+        </div>
+
+        <div id="platformsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+
+        <div class="text-center pt-4">
+          <a href="https://samad-expo.vercel.app/websites" class="btn-3d-black inline-block px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em]">
+            View Full Catalogue
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. ATELIER KINETIC SHOWCASE — 4-CHAPTER CAROUSEL & PIPELINE
+         ======================================================== -->
+    <section class="py-20 sm:py-24 bg-[#0B0A0C] text-white relative overflow-hidden">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
+        <div class="border border-[#C8A464]/35 bg-[#120F12]/90 p-8 sm:p-14 text-center space-y-8 max-w-4xl mx-auto">
+          <div class="space-y-4">
+            <div id="chapterEyebrow" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">Chapter I &middot; Cloud Architecture</div>
+            <h2 id="chapterTitle" class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white transition-all duration-500">ZERO-FRICTION DEPLOYMENT</h2>
+            <p id="chapterDesc" class="font-editorial-serif italic text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+              Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds.
+            </p>
+            <div id="chapterDots" class="flex items-center justify-center gap-2.5 pt-1"></div>
+          </div>
+
+          <!-- Interactive Drag-to-Reveal Sunburst Dial -->
+          <div class="pt-6 border-t border-white/10 space-y-5 max-w-md mx-auto">
+            <div class="relative w-40 h-28 mx-auto flex items-center justify-center">
+              <div id="craftDial" class="w-24 h-24 rounded-full border border-[#C8A464]/60 flex items-center justify-center transition-transform duration-200">
+                <div class="w-16 h-16 rounded-full bg-[#0B0A0C] border border-[#C10016]/70 flex items-center justify-center">
+                  <span id="craftPercent" class="font-editorial-serif italic text-xs text-[#E5C78E]">38%</span>
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="text-xs font-bold text-white">Commitment</div>
-              <p class="text-xs text-slate-400 mt-0.5">Delivering reliable, secure, and user-centric digital experiences.</p>
+            <div class="space-y-2">
+              <input type="range" id="craftSlider" min="0" max="100" value="38" aria-label="Drag to reveal digital craft" class="w-full h-[2px] appearance-none bg-[#C8A464]/35 accent-[#C10016] cursor-ew-resize" />
+              <div class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#C8A464]">Drag to Reveal Craft</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Step Pipeline -->
+        <div class="relative">
+          <div class="hidden lg:block pointer-events-none absolute top-7 left-10 right-10 h-[1px] bg-[#C8A464]/35"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">01</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Console Access</h3>
+              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Authenticate seamlessly inside the hosting studio.</p>
+            </div>
+            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">02</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Package Upload</h3>
+              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Submit static HTML pages or structured ZIP bundles.</p>
+            </div>
+            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">03</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Sandbox Review</h3>
+              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Verify responsive viewports before publishing live.</p>
+            </div>
+            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">04</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Edge Activation</h3>
+              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Receive an instant public deployment URL immediately.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- CORE VALUES -->
-    <div class="grid sm:grid-cols-3 gap-6">
-      <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-        <div class="text-amber-400 text-xl font-bold mb-2">01. Autonomy</div>
-        <h4 class="font-bold text-white text-base">Independent Identities</h4>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">No forced uniform templates. Every venture under MD Enterprises builds its own distinct market persona.</p>
+    <!-- ========================================================
+         6. OUR SERVICES — 2-COLUMN BOUTIQUE PLINTH GRID
+         ======================================================== -->
+    <section id="services" class="py-20 sm:py-28 bg-white">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="text-center max-w-xl mx-auto space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Our Services</h2>
+          <p class="font-editorial-serif italic text-base text-[#595959] leading-relaxed">
+            Our engineering studio empowers you to host websites, integrate APIs, and launch bespoke web platforms.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+          <div class="card-3d-wrap h-full flex flex-col justify-between bg-white border border-[#E5DFD7] hover:border-[#C10016] transition-colors">
+            <div class="h-64 sm:h-72 bg-gradient-to-b from-[#EFE7DC] to-[#E2D6C8] flex flex-col items-center justify-center p-8 border-b border-[#E5DFD7]">
+              <div class="w-28 h-28 bg-[#181518] border border-[#C8A464] flex items-center justify-center shadow-xl">
+                <svg class="w-9 h-9 text-[#C8A464]" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </div>
+              <div class="w-40 h-3.5 bg-gradient-to-r from-[#7A0010] via-[#C10016] to-[#7A0010] mt-3 shadow-md"></div>
+            </div>
+            <div class="p-8 text-center space-y-4">
+              <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">
+                Multi-User Website Hosting &amp; Instant Deployment
+              </h3>
+              <p class="font-editorial-serif text-sm sm:text-base text-[#595959] leading-relaxed max-w-md mx-auto">
+                Upload your website source files or ZIP package, preview in real-time, and get an instant live public URL in seconds.
+              </p>
+              <div class="pt-1">
+                <a href="https://samad-expo.vercel.app/dashboard" class="font-editorial-serif italic text-base text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition">
+                  Open Hosting Studio
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-3d-wrap h-full flex flex-col justify-between bg-white border border-[#E5DFD7] hover:border-[#C10016] transition-colors">
+            <div class="h-64 sm:h-72 bg-gradient-to-b from-[#EFE7DC] to-[#E2D6C8] flex flex-col items-center justify-center p-8 border-b border-[#E5DFD7]">
+              <div class="w-28 h-28 rounded-full bg-[#181518] border-2 border-[#C8A464] flex items-center justify-center shadow-xl">
+                <svg class="w-9 h-9 text-[#C8A464]" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              </div>
+              <div class="w-40 h-3.5 bg-gradient-to-r from-[#7A0010] via-[#C10016] to-[#7A0010] mt-3 rounded-full shadow-md"></div>
+            </div>
+            <div class="p-8 text-center space-y-4">
+              <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">
+                Contact an Engineering Advisor
+              </h3>
+              <p class="font-editorial-serif text-sm sm:text-base text-[#595959] leading-relaxed max-w-md mx-auto">
+                Our technical team in Agra is available for custom Next.js engineering, hosting architecture, and MCP API inquiries.
+              </p>
+              <div class="pt-1">
+                <a href="https://samad-expo.vercel.app/contact" class="font-editorial-serif italic text-base text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition">
+                  Contact us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-        <div class="text-amber-400 text-xl font-bold mb-2">02. Synergy</div>
-        <h4 class="font-bold text-white text-base">Shared Central Power</h4>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Shared analytics, centralized security, combined marketing reach, and enterprise infrastructure.</p>
+    </section>
+
+    <!-- ========================================================
+         7. VERIFIED MAISON METRICS STRIP
+         ======================================================== -->
+    <section class="py-16 bg-[#FAF7F2] border-t border-[#E5DFD7]">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div class="space-y-1.5">
+            <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">4</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">Live Creations</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">2024</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">Established &middot; Agra</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">20/20</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">Security Audited</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">MCP v2</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">JSON-RPC Endpoint</div>
+          </div>
+        </div>
       </div>
-      <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
-        <div class="text-amber-400 text-xl font-bold mb-2">03. Scalability</div>
-        <h4 class="font-bold text-white text-base">Built for 100+ Sites</h4>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">System architecture designed to scale seamlessly to dozens of businesses without code restructuring.</p>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <!-- ========================================== -->
-  <!-- PAGE 5: ADMIN CONTROL PANEL -->
-  <!-- ========================================== -->
-  <main id="page-admin" class="page-view flex-1 hidden flex flex-col md:flex-row min-h-screen bg-slate-950">
-    <!-- ADMIN SIDEBAR -->
-    <aside class="w-full md:w-64 bg-slate-900 border-r border-slate-800 p-5 flex flex-col justify-between">
-      <div>
-        <div class="flex items-center gap-2.5 pb-5 mb-5 border-b border-slate-800">
-          <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-slate-950 text-sm">MD</div>
-          <div>
-            <div class="text-sm font-bold text-white">MD Admin Portal</div>
-            <div class="text-[11px] text-slate-400">v2.4 Production</div>
-          </div>
+  <!-- ========================================================
+       ARCHITECTURAL MAISON FOOTER
+       ======================================================== -->
+  <footer class="bg-white text-[#1D1C1C] border-t border-[#E5DFD7]">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14 text-center space-y-6 border-b border-[#E5DFD7]">
+      <h3 class="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#1D1C1C]">Subscribe to Our Dispatch</h3>
+      <form id="dispatchForm" class="mx-auto max-w-md flex flex-col sm:flex-row items-stretch sm:items-end justify-center gap-0">
+        <input type="email" id="dispatchEmail" placeholder="Email" aria-label="Email address" class="flex-1 py-2.5 px-3 bg-transparent border-b border-[#1D1C1C] font-editorial-serif italic text-base text-[#1D1C1C] placeholder:text-[#767676] focus:border-[#C10016] outline-none" />
+        <button type="submit" class="px-7 py-3 bg-[#1D1C1C] hover:bg-[#C10016] text-white text-[11px] font-bold uppercase tracking-[0.22em] transition-colors cursor-pointer shrink-0">
+          Subscribe
+        </button>
+      </form>
+    </div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Client Care</h4>
+          <ul class="space-y-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#595959]">
+            <li><a href="https://samad-expo.vercel.app/contact" class="hover:text-[#C10016] transition">Contact Us</a></li>
+            <li><a href="tel:+919458204216" class="hover:text-[#C10016] transition">Call Now: +91 94582 04216</a></li>
+            <li><a href="mailto:officialaadhakh@gmail.com" class="hover:text-[#C10016] transition break-words">officialaadhakh@gmail.com</a></li>
+            <li><a href="https://samad-expo.vercel.app/faq" class="hover:text-[#C10016] transition">FAQ</a></li>
+            <li><a href="https://samad-expo.vercel.app/ecosystem-search" class="hover:text-[#C10016] transition">Ecosystem Index</a></li>
+          </ul>
         </div>
 
-        <nav class="space-y-1 text-xs">
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-amber-500/10 text-amber-400 font-semibold border border-amber-500/20">
-            📊 Dashboard Overview
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            🌐 Website Management
-            <span class="ml-auto px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-amber-400 font-bold">24</span>
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            🏢 Business Divisions
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            📦 Product Management
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            🛠️ Service Management
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            📬 Inquiry & CRM
-            <span class="ml-auto px-1.5 py-0.5 rounded bg-emerald-500/20 text-[10px] text-emerald-400 font-bold">12 new</span>
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            📈 Centralized Analytics
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            🛡️ Security & Audit Logs
-          </a>
-          <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-            ⚙️ System Settings
-          </a>
-        </nav>
-      </div>
-
-      <div class="pt-5 border-t border-slate-800">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-white">SK</div>
-          <div class="text-xs">
-            <div class="font-bold text-white">Sabir Khan</div>
-            <div class="text-[10px] text-emerald-400">Super Administrator</div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- ADMIN CONTENT -->
-    <div class="flex-1 p-6 sm:p-8 overflow-y-auto">
-      <!-- TOP ACTIONS -->
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 class="text-2xl font-bold text-white">Ecosystem Master Dashboard</h1>
-          <p class="text-xs text-slate-400">Real-time status of all corporate digital properties & incoming traffic.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <button class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/20 flex items-center gap-1.5">
-            + Register New Website
-          </button>
-          <button class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700">
-            Export Report
-          </button>
-        </div>
-      </div>
-
-      <!-- KPI METRIC CARDS -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <div class="text-xs text-slate-400">Total Registered Websites</div>
-          <div class="text-2xl font-bold text-white mt-1">24</div>
-          <div class="text-[11px] text-emerald-400 mt-2 font-medium">↑ 3 added this quarter</div>
-        </div>
-        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <div class="text-xs text-slate-400">Active Live Platforms</div>
-          <div class="text-2xl font-bold text-emerald-400 mt-1">18</div>
-          <div class="text-[11px] text-slate-400 mt-2">4 Upcoming • 2 Beta</div>
-        </div>
-        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <div class="text-xs text-slate-400">Inquiries Received (30d)</div>
-          <div class="text-2xl font-bold text-indigo-400 mt-1">1,420</div>
-          <div class="text-[11px] text-indigo-300 mt-2">98.4% Response rate</div>
-        </div>
-        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800">
-          <div class="text-xs text-slate-400">Parent Infrastructure</div>
-          <div class="text-2xl font-bold text-amber-400 mt-1">Optimal</div>
-          <div class="text-[11px] text-slate-400 mt-2">All nodes responding</div>
-        </div>
-      </div>
-
-      <!-- MASTER WEBSITE MANAGEMENT TABLE -->
-      <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden mb-8">
-        <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h3 class="font-bold text-base text-white">Central Website Directory Manager</h3>
-            <p class="text-xs text-slate-400">Add, edit, toggle visibility, and configure URLs for each independent property.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <input type="text" placeholder="Filter websites..." class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500">
-            <select class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-300 focus:outline-none">
-              <option>All Divisions</option>
-              <option>Technology</option>
-              <option>E-Commerce</option>
-              <option>Media</option>
-            </select>
-          </div>
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Our Company</h4>
+          <ul class="space-y-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#595959]">
+            <li><a href="https://samad-expo.vercel.app/about-company" class="hover:text-[#C10016] transition">About Samad Expo &nearr;</a></li>
+            <li><a href="https://samad-expo.vercel.app/corporate-services" class="hover:text-[#C10016] transition">Services</a></li>
+            <li><a href="https://samad-expo.vercel.app/careers" class="hover:text-[#C10016] transition">Careers &nearr;</a></li>
+            <li><a href="https://samad-expo.vercel.app/partnerships" class="hover:text-[#C10016] transition">Partnerships</a></li>
+            <li><a href="https://samad-expo.vercel.app/corporate" class="hover:text-[#C10016] transition">Corporate Overview</a></li>
+          </ul>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-slate-950/80 text-slate-400 uppercase tracking-wider text-[10px]">
-              <tr>
-                <th class="py-3 px-5">Platform Name</th>
-                <th class="py-3 px-5">Category</th>
-                <th class="py-3 px-5">Division</th>
-                <th class="py-3 px-5">Status</th>
-                <th class="py-3 px-5">Live URL</th>
-                <th class="py-3 px-5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800/80">
-              <tr class="hover:bg-slate-800/40">
-                <td class="py-3.5 px-5 font-bold text-white flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Self-Portfolio
-                </td>
-                <td class="py-3.5 px-5 text-slate-300">Portfolio Hub</td>
-                <td class="py-3.5 px-5 text-slate-400">Tech & Software</td>
-                <td class="py-3.5 px-5">
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/30">Live</span>
-                </td>
-                <td class="py-3.5 px-5 text-slate-400">/Self-Portfolio-/</td>
-                <td class="py-3.5 px-5 text-right space-x-2">
-                  <button class="text-amber-400 hover:underline">Edit</button>
-                  <button class="text-slate-400 hover:underline">Analytics</button>
-                </td>
-              </tr>
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Legal Area</h4>
+          <ul class="space-y-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#595959]">
+            <li><a href="https://samad-expo.vercel.app/terms" class="hover:text-[#C10016] transition">Terms of Use</a></li>
+            <li><a href="https://samad-expo.vercel.app/privacy-policy" class="hover:text-[#C10016] transition">Privacy Policy</a></li>
+            <li><a href="https://samad-expo.vercel.app/disclaimer" class="hover:text-[#C10016] transition">Disclaimer</a></li>
+            <li><a href="https://maps.app.goo.gl/UnzqY6kZ3i2BRieKA" target="_blank" rel="noopener noreferrer" class="hover:text-[#C10016] transition">Bodla, Agra HQ &nearr;</a></li>
+          </ul>
+        </div>
 
-              <tr class="hover:bg-slate-800/40">
-                <td class="py-3.5 px-5 font-bold text-white flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> MDK Convertor
-                </td>
-                <td class="py-3.5 px-5 text-slate-300">Web Utility</td>
-                <td class="py-3.5 px-5 text-slate-400">Tech & Software</td>
-                <td class="py-3.5 px-5">
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/30">Live</span>
-                </td>
-                <td class="py-3.5 px-5 text-slate-400">/MDK-Convertor/</td>
-                <td class="py-3.5 px-5 text-right space-x-2">
-                  <button class="text-amber-400 hover:underline">Edit</button>
-                  <button class="text-slate-400 hover:underline">Analytics</button>
-                </td>
-              </tr>
-
-              <tr class="hover:bg-slate-800/40">
-                <td class="py-3.5 px-5 font-bold text-white flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sabir Usmani Vlogs
-                </td>
-                <td class="py-3.5 px-5 text-slate-300">Video Network</td>
-                <td class="py-3.5 px-5 text-slate-400">Media & Content</td>
-                <td class="py-3.5 px-5">
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/30">Live</span>
-                </td>
-                <td class="py-3.5 px-5 text-slate-400">youtube.com/@sabirusmani07</td>
-                <td class="py-3.5 px-5 text-right space-x-2">
-                  <button class="text-amber-400 hover:underline">Edit</button>
-                  <button class="text-slate-400 hover:underline">Analytics</button>
-                </td>
-              </tr>
-
-              <tr class="hover:bg-slate-800/40">
-                <td class="py-3.5 px-5 font-bold text-white flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span> MD Global Store
-                </td>
-                <td class="py-3.5 px-5 text-slate-300">E-Commerce</td>
-                <td class="py-3.5 px-5 text-slate-400">E-Commerce</td>
-                <td class="py-3.5 px-5">
-                  <span class="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 font-semibold border border-amber-500/30">Coming Soon</span>
-                </td>
-                <td class="py-3.5 px-5 text-slate-400">mdenterprises.global</td>
-                <td class="py-3.5 px-5 text-right space-x-2">
-                  <button class="text-amber-400 hover:underline">Edit</button>
-                  <button class="text-slate-400 hover:underline">Deploy</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Digital Platforms</h4>
+          <ul class="space-y-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#595959]">
+            <li><a href="https://samad-expo.vercel.app/dashboard" class="hover:text-[#C10016] transition">Hosting Console</a></li>
+            <li><a href="https://samad-expo.vercel.app/websites" class="hover:text-[#C10016] transition">Public Directory</a></li>
+            <li><a href="https://samad-expo.vercel.app/portfolio" class="hover:text-[#C10016] transition">Selected Work</a></li>
+            <li><a href="https://samad-expo.vercel.app/blog" class="hover:text-[#C10016] transition">News &amp; Releases</a></li>
+          </ul>
         </div>
       </div>
     </div>
-  </main>
+
+    <div class="border-t border-[#E5DFD7] py-10 px-4">
+      <div class="mx-auto max-w-4xl flex flex-wrap items-center justify-center gap-10 sm:gap-16 text-center">
+        <div class="space-y-0.5">
+          <div class="font-editorial-serif italic text-lg text-[#1D1C1C]">Samad Cloud</div>
+          <div class="text-[9px] font-bold uppercase tracking-[0.25em] text-[#767676]">Instant /sites/ Engine</div>
+        </div>
+        <div class="space-y-0.5">
+          <div class="font-editorial-serif italic text-lg text-[#1D1C1C]">MCP Protocol v2</div>
+          <div class="text-[9px] font-bold uppercase tracking-[0.25em] text-[#767676]">JSON-RPC Gateway</div>
+        </div>
+        <div class="space-y-0.5">
+          <div class="font-editorial-serif italic text-lg text-[#1D1C1C]">Atelier Security</div>
+          <div class="text-[9px] font-bold uppercase tracking-[0.25em] text-[#767676]">20/20 Audited</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-[#C10016] text-white py-5 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-bold uppercase tracking-[0.18em]">
+        <div class="flex flex-wrap items-center gap-4">
+          <span>Maison Location: Bodla, Agra, India</span>
+          <a href="https://samad-expo.vercel.app/websites" class="font-editorial-serif italic text-sm normal-case tracking-normal underline underline-offset-4 hover:text-white/80 transition">
+            Explore Platforms
+          </a>
+        </div>
+        <div>Copyright &copy; 2026 Samad Expo</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       SANDBOX PREVIEW MODAL
+       ======================================================== -->
+  <div id="previewModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-5xl h-[82vh] bg-white border border-[#C8A464]/60 overflow-hidden flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E5DFD7] bg-[#FAF7F2]">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-[#C10016] shrink-0"></span>
+          <span id="modalTitle" class="font-bold uppercase tracking-[0.14em] text-[#1D1C1C] text-xs truncate"></span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1D1C1C] hover:bg-[#C10016] text-white text-[10px] font-bold uppercase tracking-[0.18em] transition">
+            <span>Open Live</span>
+          </a>
+          <button type="button" id="closeModalBtn" aria-label="Close preview" class="p-1.5 text-[#595959] hover:text-[#C10016] transition cursor-pointer text-lg leading-none">&times;</button>
+        </div>
+      </div>
+      <iframe id="modalFrame" src="about:blank" title="Live Preview" class="flex-1 w-full h-full bg-white border-none"></iframe>
+    </div>
+  </div>
 
   <script>
-    function switchTab(pageId) {
-      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-sm');
-        btn.classList.add('text-slate-400');
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const menuIconOpen = document.getElementById("menuIconOpen");
+    const menuIconClose = document.getElementById("menuIconClose");
+    mobileMenuBtn?.addEventListener("click", () => {
+      mobileDrawer.classList.toggle("hidden");
+      menuIconOpen.classList.toggle("hidden");
+      menuIconClose.classList.toggle("hidden");
+    });
+
+    // Scroll progress dot
+    const scrollDot = document.getElementById("scrollDot");
+    window.addEventListener("scroll", () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0 && scrollDot) {
+        scrollDot.style.top = Math.round(Math.min(1, Math.max(0, window.scrollY / total)) * 100) + "%";
+      }
+    }, { passive: true });
+
+    // Cursor gold glow showcase
+    const cursorShowcase = document.getElementById("cursorShowcase");
+    const cursorGlow = document.getElementById("cursorGlow");
+    cursorShowcase?.addEventListener("mousemove", (e) => {
+      const rect = cursorShowcase.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      cursorGlow.style.opacity = "1";
+      cursorGlow.style.background = `radial-gradient(280px circle at ${px}% ${py}%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%)`;
+    });
+    cursorShowcase?.addEventListener("mouseleave", () => {
+      cursorGlow.style.opacity = "0.35";
+    });
+
+    // Live platforms catalogue
+    const platforms = [
+      {
+        id: "age",
+        name: "MDK Chrono Age Calculator",
+        category: "Web Applications",
+        description: "A 3D age calculator for exploring age, milestones, and time units.",
+        liveUrl: "https://sabirusmani077.github.io/Age-calculator/",
+        isHosted: false
+      },
+      {
+        id: "convertor",
+        name: "MDK Convertor",
+        category: "File Tools",
+        description: "Free in-browser image and PDF conversion tools.",
+        liveUrl: "https://sabirusmani077.github.io/MDK-Convertor/",
+        isHosted: false
+      },
+      {
+        id: "gcalc",
+        name: "Google Calculator",
+        category: "Web Applications",
+        description: "Modern Google Calculator web application with clean UI and complete arithmetic calculations.",
+        liveUrl: "https://google-calculator-omega.vercel.app",
+        isHosted: false
+      },
+      {
+        id: "solar",
+        name: "solar intro",
+        category: "Hosted Sites",
+        description: "Live static deployment hosted on Samad Expo cloud infrastructure.",
+        liveUrl: "https://samad-expo.vercel.app/sites/solar-intro",
+        isHosted: true
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    const categories = ["all", "Web Applications", "File Tools", "Hosted Sites"];
+    const categoryTabs = document.getElementById("categoryTabs");
+    const platformsGrid = document.getElementById("platformsGrid");
+    const toolSearchInput = document.getElementById("toolSearch");
+
+    const previewModal = document.getElementById("previewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalLiveLink = document.getElementById("modalLiveLink");
+    const modalFrame = document.getElementById("modalFrame");
+
+    function openPreview(item) {
+      modalTitle.textContent = item.name;
+      modalLiveLink.href = item.liveUrl;
+      modalFrame.src = item.liveUrl;
+      previewModal.classList.remove("hidden");
+    }
+
+    document.getElementById("closeModalBtn")?.addEventListener("click", () => {
+      previewModal.classList.add("hidden");
+      modalFrame.src = "about:blank";
+    });
+
+    function renderCategories() {
+      categoryTabs.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat === "all" ? "All Creations" : cat;
+        btn.className = `pb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] border-b transition-colors cursor-pointer ${
+          activeCategory === cat
+            ? "text-[#C10016] border-[#C10016]"
+            : "text-[#595959] border-transparent hover:text-[#1D1C1C]"
+        }`;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderPlatforms();
+        };
+        categoryTabs.appendChild(btn);
+      });
+    }
+
+    function renderPlatforms() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = platforms.filter((item) => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
-      const target = document.getElementById('page-' + pageId);
-      if (target) {
-        target.classList.remove('hidden');
+      if (filtered.length === 0) {
+        platformsGrid.className = "grid grid-cols-1";
+        platformsGrid.innerHTML = '<div class="samad-card p-12 text-center font-editorial-serif italic text-base text-[#595959]">No matching platforms found. Adjust your filter selection above.</div>';
+        return;
       }
 
-      const activeBtn = document.getElementById('tab-' + pageId);
-      if (activeBtn) {
-        activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-sm');
-        activeBtn.classList.remove('text-slate-400');
+      platformsGrid.className = filtered.length === 1 ? "grid grid-cols-1 max-w-xl mx-auto gap-8" : "grid grid-cols-1 md:grid-cols-2 gap-8";
+      platformsGrid.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card-3d-wrap bg-white border border-[#E5DFD7] hover:border-[#C10016] h-full flex flex-col justify-between transition-colors duration-300 group";
+        card.innerHTML = `
+          <div class="h-52 bg-gradient-to-b from-[#F4EDE4] to-[#EAE0D3] relative overflow-hidden flex flex-col items-center justify-center p-6 border-b border-[#E5DFD7]">
+            <div class="w-20 h-20 rounded-full bg-[#151215] border-2 border-[#C8A464] flex items-center justify-center shadow-[0_14px_30px_rgba(0,0,0,0.22)] group-hover:scale-105 transition-transform duration-500">
+              <svg class="w-7 h-7 text-[#C8A464]" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                ${item.isHosted
+                  ? '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
+                  : '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>'}
+              </svg>
+            </div>
+            <div class="mt-3 w-28 h-2.5 bg-gradient-to-r from-[#7A0010] via-[#C10016] to-[#7A0010] rounded-full shadow-md"></div>
+            <span class="mt-4 text-[9px] font-bold uppercase tracking-[0.26em] text-[#595959]">${item.category} &middot; Live Online</span>
+          </div>
+          <div class="p-7 sm:p-8 text-center flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-2.5">
+              <h3 class="text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-[#1D1C1C]">${item.name}</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">${item.description}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 pt-2">
+              <button type="button" class="preview-btn font-editorial-serif italic text-sm text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition cursor-pointer">Preview Sandbox</button>
+              <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="font-editorial-serif italic text-sm text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition inline-flex items-center gap-1">Launch Creation &nearr;</a>
+            </div>
+          </div>
+        `;
+        card.querySelector(".preview-btn").onclick = () => openPreview(item);
+        platformsGrid.appendChild(card);
+      });
+    }
+
+    toolSearchInput?.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPlatforms();
+    });
+    renderCategories();
+    renderPlatforms();
+
+    // 4-Chapter Showcase
+    const chapters = [
+      { eyebrow: "Chapter I · Cloud Architecture", title: "ZERO-FRICTION DEPLOYMENT", desc: "Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds." },
+      { eyebrow: "Chapter II · Security Engineering", title: "20/20 HARDENED DEFENSE", desc: "Server-side role validation, PBKDF2 authentication, and rate-limited forms across every edge route." },
+      { eyebrow: "Chapter III · Browser Utilities", title: "PRACTICAL DIGITAL SUITE", desc: "Chronographs, unit converters, and instant tools engineered for effortless execution inside any browser." },
+      { eyebrow: "Chapter IV · MCP Protocol v2", title: "AI-NATIVE DISCOVERY API", desc: "Structured JSON-RPC 2.0 gateway connecting ecosystem tools directly with automated agent workflows." }
+    ];
+    let activeChapter = 0;
+    const chapterEyebrow = document.getElementById("chapterEyebrow");
+    const chapterTitle = document.getElementById("chapterTitle");
+    const chapterDesc = document.getElementById("chapterDesc");
+    const chapterDots = document.getElementById("chapterDots");
+
+    function renderChapter() {
+      const ch = chapters[activeChapter];
+      chapterEyebrow.textContent = ch.eyebrow;
+      chapterTitle.textContent = ch.title;
+      chapterDesc.textContent = ch.desc;
+      chapterDots.innerHTML = "";
+      chapters.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.ariaLabel = `Select chapter ${idx + 1}`;
+        dot.className = `h-[2px] transition-all duration-300 cursor-pointer ${idx === activeChapter ? "w-8 bg-[#C10016]" : "w-4 bg-zinc-700 hover:bg-[#C8A464]"}`;
+        dot.onclick = () => { activeChapter = idx; renderChapter(); };
+        chapterDots.appendChild(dot);
+      });
+    }
+    renderChapter();
+    setInterval(() => { activeChapter = (activeChapter + 1) % chapters.length; renderChapter(); }, 4400);
+
+    // Drag-to-Reveal Sunburst Dial
+    const craftSlider = document.getElementById("craftSlider");
+    const craftDial = document.getElementById("craftDial");
+    const craftPercent = document.getElementById("craftPercent");
+    function updateDial(val) {
+      craftPercent.textContent = val + "%";
+      craftDial.style.transform = `rotate(${val * 3.6}deg) scale(${0.85 + (val / 100) * 0.25})`;
+      craftDial.style.background = `conic-gradient(from 0deg, rgba(200,164,100,${0.15 + (val / 100) * 0.65}) ${val * 3.6}deg, rgba(255,255,255,0.04) 0deg)`;
+    }
+    updateDial(38);
+    craftSlider?.addEventListener("input", (e) => updateDial(Number(e.target.value)));
+
+    // Dispatch form redirect
+    document.getElementById("dispatchForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("dispatchEmail").value.trim();
+      window.location.href = email
+        ? `https://samad-expo.vercel.app/contact?email=${encodeURIComponent(email)}`
+        : "https://samad-expo.vercel.app/contact";
+    });
+
+    // Three.js Hero & Dark Stage
+    window.addEventListener("load", () => {
+      if (typeof THREE === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      function mountThree(containerId, isHero) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        let renderer;
+        try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { return; }
+        const w = container.clientWidth || window.innerWidth;
+        const h = container.clientHeight || 550;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        container.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+        camera.position.set(0, 0, isHero ? 8.5 : 10);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 1.25));
+        const keyLight = new THREE.DirectionalLight(0xf6e6c2, 2.2);
+        keyLight.position.set(5, 6, 6);
+        scene.add(keyLight);
+        const rimLight = new THREE.PointLight(0xc10016, 2.8, 24);
+        rimLight.position.set(2, 2, 4);
+        scene.add(rimLight);
+
+        const group = new THREE.Group();
+        scene.add(group);
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xc8a464, metalness: 0.72, roughness: 0.18 });
+        const crimsonMat = new THREE.MeshStandardMaterial({ color: 0x9e0014, metalness: 0.52, roughness: 0.2 });
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0xc8a464, wireframe: true, transparent: true, opacity: isHero ? 0.35 : 0.24 });
+
+        const items = [];
+        if (isHero) {
+          const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.55, 0.42, 128, 24), goldMat);
+          knot.position.set(0.6, 0.2, -1.2);
+          group.add(knot);
+          items.push({ mesh: knot, y: 0.2, rx: 0.0022, ry: 0.0038 });
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.035, 16, 100), wireMat);
+          ring.position.set(0.6, 0.2, -1.2);
+          ring.rotation.x = Math.PI / 3.2;
+          group.add(ring);
+          items.push({ mesh: ring, y: 0.2, rx: -0.0015, ry: 0.0025 });
+        }
+        [
+          { pos: [-3.9, 1.8, -0.5], g: new THREE.OctahedronGeometry(0.6, 0), m: goldMat },
+          { pos: [3.8, -1.6, -0.4], g: new THREE.BoxGeometry(0.55, 0.55, 0.55), m: crimsonMat },
+          { pos: [3.5, 2.1, -1.4], g: new THREE.IcosahedronGeometry(0.7, 1), m: wireMat }
+        ].forEach((c) => {
+          const m = new THREE.Mesh(c.g, c.m);
+          m.position.set(...c.pos);
+          group.add(m);
+          items.push({ mesh: m, y: c.pos[1], rx: 0.004, ry: 0.005 });
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          const t = clock.getElapsedTime();
+          items.forEach((it, i) => {
+            it.mesh.rotation.x += it.rx;
+            it.mesh.rotation.y += it.ry;
+            it.mesh.position.y = it.y + Math.sin(t * (0.7 + i * 0.15)) * 0.2;
+          });
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+        animate();
       }
-    }
-
-    function setFilter(category) {
-      document.querySelectorAll('.filter-chip').forEach(c => {
-        c.classList.remove('bg-amber-500', 'text-slate-950');
-        c.classList.add('bg-slate-800', 'text-slate-300');
-      });
-      event.target.classList.add('bg-amber-500', 'text-slate-950');
-      event.target.classList.remove('bg-slate-800', 'text-slate-300');
-
-      const cards = document.querySelectorAll('.eco-card');
-      cards.forEach(card => {
-        if (category === 'all') {
-          card.classList.remove('hidden');
-        } else {
-          if (card.getAttribute('data-category') === category) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        }
-      });
-    }
-
-    function filterEcosystem() {
-      const q = document.getElementById('ecosystem-search').value.toLowerCase();
-      document.querySelectorAll('.eco-card').forEach(card => {
-        const text = card.innerText.toLowerCase();
-        if (text.includes(q)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
+      mountThree("threeHero", true);
+      mountThree("threeDark", false);
+    });
   </script>
 </body>
 </html>
