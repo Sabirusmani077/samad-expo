@@ -57,13 +57,23 @@
       font-family: var(--font-cormorant);
     }
 
-    .samad-hero-grid {
-      background-color: #0B0A0C;
+    .samad-alabaster-stage {
+      background-color: #FAF9F7;
       background-image:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(193, 0, 22, 0.14), transparent 65%),
-        linear-gradient(to right, rgba(200, 164, 100, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(200, 164, 100, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 64px 64px, 64px 64px;
+        radial-gradient(ellipse 90% 70% at 50% 45%, rgba(255, 255, 255, 0.96), rgba(240, 237, 232, 0.85) 75%);
+    }
+
+    @keyframes wildTextWipe {
+      0% { background-position-x: 100%; }
+      100% { background-position-x: 0%; }
+    }
+
+    .landmark-wipe-text {
+      background: linear-gradient(90deg, #1D1C1C 0%, #1D1C1C 45%, #8E6E37 52%, #1D1C1C 60%, #1D1C1C 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: wildTextWipe 6.5s ease-in-out infinite alternate;
     }
 
     .samad-card {
@@ -76,31 +86,6 @@
     .samad-card:hover {
       border-color: #C10016;
       box-shadow: 0 28px 58px -18px rgba(193, 0, 22, 0.14), 0 12px 26px -10px rgba(29, 28, 28, 0.1);
-    }
-
-    .samad-card-dark {
-      background: linear-gradient(160deg, #151215 0%, #0A080A 100%);
-      border: 1px solid rgba(200, 164, 100, 0.25);
-      color: #FFFFFF;
-      box-shadow: 0 24px 55px -16px rgba(0, 0, 0, 0.85);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .samad-card-dark:hover {
-      border-color: #C8A464;
-      box-shadow: 0 30px 65px -16px rgba(193, 0, 22, 0.25);
-    }
-
-    .btn-maison-light {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
-    }
-    .btn-maison-light:hover {
-      background: #FFFFFF;
-      color: #1D1C1C;
-      border-color: #FFFFFF;
-      transform: translateY(-2px);
     }
 
     .btn-3d-black {
@@ -129,18 +114,12 @@
       transform-origin: left center;
       animation: samadPreloadSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero-fade { animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
-<body data-site-theme="cartier-maison" class="relative min-h-screen flex flex-col bg-white text-[#1D1C1C] antialiased font-sans">
+<body data-site-theme="cartier-into-the-wild" class="relative min-h-screen flex flex-col bg-white text-[#1D1C1C] antialiased font-sans">
 
   <!-- ========================================================
-       OPENING WHITE VEIL PRELOADER (MATCHING ENTRANCEEXPERIENCE)
+       OPENING WHITE VEIL PRELOADER
        ======================================================== -->
   <div id="openingPreloader" aria-hidden="true" class="fixed inset-0 z-[80] bg-white flex flex-col items-center justify-between py-12 px-6 transition-opacity duration-500">
     <div class="font-editorial-serif italic text-xl text-[#1D1C1C]">Samad Expo</div>
@@ -243,80 +222,132 @@
     </div>
   </header>
 
-  <!-- Left-Edge Scroll Progress Track -->
-  <div aria-hidden="true" class="pointer-events-none fixed left-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-1.5">
-    <div class="relative h-44 w-4 flex justify-center">
-      <div class="h-full border-l border-dashed border-[#C8A464]/60"></div>
-      <div id="scrollDot" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-[1.5px] border-[#C10016] bg-white transition-all duration-150" style="top: 0%;"></div>
-      <span class="absolute top-[25%] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C8A464]"></span>
-      <span class="absolute top-[60%] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C8A464]"></span>
-    </div>
-  </div>
-
   <main id="top" class="flex-1">
     <!-- ========================================================
-         1. NOCTURNAL CAMPAIGN HERO 1 — INSTANT WEBSITE HOSTING
+         1 & 2. CARTIER INTO THE WILD — SCROLL-DRIVEN 3D ALABASTER CORRIDOR
          ======================================================== -->
-    <section class="relative isolate overflow-hidden samad-hero-grid min-h-[82vh] flex flex-col justify-end pb-14 sm:pb-20 pt-24 text-white text-center">
-      <div id="threeHero" class="absolute inset-0 w-full h-full z-0 opacity-95 pointer-events-none"></div>
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080A] via-[#09080A]/35 to-transparent z-[1]"></div>
+    <section id="corridorTrack" aria-label="Samad Expo Into The Digital Atelier 3D Experience" class="relative h-[320vh] bg-[#FAF9F7] border-b border-[#E5DFD7]">
+      <div class="sticky top-[65px] lg:top-[110px] h-[calc(100vh-65px)] lg:h-[calc(100vh-110px)] min-h-[520px] w-full overflow-hidden samad-alabaster-stage">
+        <!-- WebGL Alabaster Botanical Corridor -->
+        <div id="corridorCanvasHost" aria-hidden="true" class="absolute inset-0 w-full h-full z-0"></div>
 
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
-        <div class="hero-fade text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.36em] text-[#C8A464]">
-          Maison Samad Expo &middot; Agra, India
+        <!-- Soft Atmospheric Mist Gradients -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FAF9F7]/90 to-transparent z-[1]"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#FAF9F7] via-[#FAF9F7]/80 to-transparent z-[1]"></div>
+
+        <!-- Top Floating Into-The-Wild HUD -->
+        <div class="relative z-10 flex items-center justify-between px-5 sm:px-10 pt-5 sm:pt-7">
+          <button type="button" id="soundToggleBtn" aria-pressed="false" class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#1D1C1C]/75 hover:text-[#1D1C1C] line-through decoration-[#1D1C1C]/45 transition cursor-pointer">
+            <svg id="soundIconOff" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/></svg>
+            <svg id="soundIconOn" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Sound</span>
+          </button>
+
+          <div class="text-center hidden sm:block">
+            <span id="corridorTelemetry" class="font-editorial-serif italic text-base text-[#1D1C1C]/80 tracking-wide">
+              Into The Atelier &middot; 01 / 05
+            </span>
+          </div>
+
+          <div class="flex items-center gap-5">
+            <a href="https://samad-expo.vercel.app/login" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#1D1C1C] hover:text-[#C10016] transition">
+              Console
+            </a>
+            <button type="button" id="openAboutOverlayBtn" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-[#1D1C1C] hover:text-[#C10016] border-b border-[#1D1C1C]/40 pb-0.5 transition cursor-pointer">
+              About
+            </button>
+          </div>
         </div>
 
-        <h1 class="hero-fade text-3xl sm:text-5xl lg:text-[3.5rem] font-bold uppercase tracking-[0.16em] leading-tight text-white">
-          Instant Website Hosting
-        </h1>
+        <!-- Left Margin Curved Dashed Progress Track -->
+        <div class="hidden md:flex flex-col items-center justify-center absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-10 gap-5">
+          <div id="corridorNodes" class="relative h-60 w-8 flex flex-col items-center justify-between py-1">
+            <svg aria-hidden="true" viewBox="0 0 24 240" class="absolute inset-0 w-full h-full pointer-events-none">
+              <path d="M12 4 C 19 64, 5 124, 15 184 C 18 206, 12 224, 12 236" fill="none" stroke="#8F887E" stroke-width="1" stroke-dasharray="3 4" />
+            </svg>
+          </div>
+          <span id="trailPctLabel" class="text-[9px] font-bold uppercase tracking-[0.24em] text-[#767676] [writing-mode:vertical-rl] rotate-180">0% Trail</span>
+        </div>
 
-        <p class="hero-fade font-editorial-serif italic text-lg sm:text-xl text-zinc-200 max-w-xl mx-auto leading-relaxed">
-          To deliver lightning-fast, zero-hassle website deployment alongside beautifully engineered web applications that solve real everyday problems.
-        </p>
+        <!-- Bottom-Center Landmark Narrative & Discover Action -->
+        <div class="absolute inset-x-0 bottom-7 sm:bottom-10 z-10 px-4 text-center">
+          <div class="mx-auto max-w-2xl space-y-3">
+            <div id="msKicker" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.34em] text-[#8E6E37]">
+              I &middot; Into The Cloud
+            </div>
+            <h1 id="msTitle" class="landmark-wipe-text text-2xl sm:text-4xl lg:text-[2.85rem] font-bold uppercase tracking-[0.16em] leading-tight">
+              Instant Website Hosting
+            </h1>
+            <p id="msSubtitle" class="font-editorial-serif italic text-base sm:text-lg text-[#4B4742] max-w-xl mx-auto leading-relaxed">
+              Glide along the Samad Expo cloud engine &mdash; deploy static builds with isolated preview sandboxing.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-6">
+              <a id="msCta" href="https://samad-expo.vercel.app/dashboard" class="inline-block px-7 py-2.5 border-b border-[#1D1C1C] text-[11px] font-bold uppercase tracking-[0.26em] text-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] transition">
+                Explore Hosting
+              </a>
+              <button type="button" id="nextLandmarkBtn" class="font-editorial-serif italic text-sm text-[#595959] hover:text-[#1D1C1C] inline-flex items-center gap-1.5 cursor-pointer transition">
+                <span>Next Landmark</span>
+                <svg class="w-3.5 h-3.5 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0-5-5m5 5 5-5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="hero-fade pt-3 flex flex-wrap items-center justify-center gap-6">
-          <a href="https://samad-expo.vercel.app/dashboard" class="btn-maison-light px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.24em]">
-            Discover Hosting
-          </a>
-          <a href="#live-tools" class="font-editorial-serif italic text-base text-white border-b border-white/60 hover:border-[#C8A464] hover:text-[#E5C78E] pb-0.5 transition">
-            Explore Creations
-          </a>
-          <a href="https://samad-expo.vercel.app/login" class="font-editorial-serif italic text-base text-zinc-300 border-b border-transparent hover:border-white hover:text-white pb-0.5 transition">
-            Console Sign In
+    <!-- ========================================================
+         3. CUT-PAPER BAS-RELIEF + WATERCOLOR SHADER REVEAL STAGE
+         ======================================================== -->
+    <section id="bas-relief" class="relative overflow-hidden bg-[#F5F3EF] border-b border-[#E5DFD7] py-16 sm:py-24 px-4">
+      <div id="reliefHost" class="relative mx-auto max-w-6xl min-h-[540px] sm:min-h-[600px] border border-[#E5DFD7] shadow-[0_24px_60px_-20px_rgba(29,28,28,0.12)] overflow-hidden flex flex-col justify-between p-6 sm:p-12 cursor-crosshair">
+        <canvas id="mosaicCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+        <canvas id="reliefCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full z-[1] pointer-events-none"></canvas>
+
+        <!-- Top Controls inside Relief Frame -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/92 border border-[#E5DFD7] text-[10px] font-bold uppercase tracking-[0.26em] text-[#1D1C1C]">
+            <svg class="w-3.5 h-3.5 text-[#C10016]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span id="brushHintLabel">Brush Cursor Across Relief to Reveal</span>
+          </span>
+
+          <button type="button" id="resetReliefBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white/92 hover:bg-[#1D1C1C] hover:text-white border border-[#E5DFD7] text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D1C1C] transition cursor-pointer">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset Relief</span>
+          </button>
+        </div>
+
+        <!-- Center Cartier White Placard -->
+        <div class="relative z-10 my-8 mx-auto max-w-2xl w-full bg-white/96 border border-[#E5DFD7] px-7 sm:px-12 py-9 sm:py-11 text-center shadow-[0_20px_50px_-15px_rgba(29,28,28,0.14)] space-y-5">
+          <div id="chapterEyebrow" class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C10016]">Chapter I &middot; Cloud Architecture</div>
+          <h2 id="chapterTitle" class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.16em] text-[#1D1C1C] leading-tight">ZERO-FRICTION DEPLOYMENT</h2>
+          <p id="chapterDesc" class="font-editorial-serif italic text-base sm:text-lg text-[#595959] leading-relaxed">
+            Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds.
+          </p>
+          <div id="chapterDots" class="flex items-center justify-center gap-2.5 pt-1"></div>
+
+          <div class="pt-3 border-t border-[#E5DFD7] max-w-sm mx-auto space-y-2">
+            <input type="range" id="craftSlider" min="0" max="100" value="28" aria-label="Reveal digital mosaic depth" class="w-full h-[2px] appearance-none bg-[#E5DFD7] accent-[#C10016] cursor-ew-resize" />
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.24em] text-[#595959]">
+              <span>Drag to Uncover Mosaic</span>
+              <span id="craftPercent" class="text-[#C10016]">28%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Strip -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 bg-white/92 border border-[#E5DFD7] px-5 py-3.5">
+          <span class="font-editorial-serif italic text-sm text-[#595959]">
+            Connected 4-Stage Hosting Pipeline &mdash; From Upload to Global Edge URL
+          </span>
+          <a href="https://samad-expo.vercel.app/dashboard" class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition">
+            Open Hosting Studio
           </a>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         2. FULL-BLEED EDITORIAL SHOWCASE 2 — BAS-RELIEF CURSOR GOLD REVEAL
-         ======================================================== -->
-    <section id="cursorShowcase" class="relative isolate overflow-hidden bg-[#130508] min-h-[68vh] flex flex-col justify-end py-16 sm:py-20 text-white text-center border-t border-[#C8A464]/20">
-      <div id="threeDark" class="absolute inset-0 w-full h-full z-0 opacity-85 pointer-events-none"></div>
-      <div id="cursorGlow" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-500" style="opacity:0.35;background:radial-gradient(280px circle at 50% 50%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%);"></div>
-      <div id="cursorStarburst" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] opacity-40" style="clip-path:circle(90px at 50% 50%);background-image:repeating-conic-gradient(from 0deg at 50% 50%, rgba(229,199,142,0.22) 0deg 12deg, transparent 12deg 24deg);transition:clip-path 0.2s ease-out;"></div>
-      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(193,0,22,0.18),rgba(10,8,10,0.88)_74%)] z-[1]"></div>
-
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
-        <div class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">
-          Curated Web Software &middot; Move Cursor to Reveal
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white">
-          Precision Digital Utilities
-        </h2>
-        <p class="font-editorial-serif italic text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto">
-          Browser-native calculators, file converters, and fast utility applications built with clean engineering and effortless execution.
-        </p>
-        <div class="pt-2">
-          <a href="https://samad-expo.vercel.app/websites" class="btn-maison-light inline-block px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.24em]">
-            Discover Utilities
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         3. PURE GALLERY WHITE BAND — THE MAISON & CORE VALUES
+         4. PURE GALLERY WHITE BAND — THE MAISON & CORE VALUES
          ======================================================== -->
     <section id="about" class="py-20 sm:py-28 bg-white border-b border-[#E5DFD7]">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-16">
@@ -324,12 +355,12 @@
           <div class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C10016]">La Maison</div>
           <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">About Samad Expo</h2>
           <p class="font-editorial-serif italic text-base sm:text-lg text-[#595959] leading-relaxed">
-            Established in Bodla, Agra, Samad Expo started as an independent web engineering initiative and has grown into a versatile technology platform providing multi-user static website hosting, digital utilities, and custom software development.
+            Established in Bodla, Agra, Samad Expo unites agile static website hosting with practical digital utilities and custom software engineering.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">01 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Practical Innovation</h3>
@@ -338,7 +369,7 @@
             <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
 
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">02 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Reliability &amp; Uptime</h3>
@@ -347,7 +378,7 @@
             <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
 
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">03 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Simplicity &amp; Speed</h3>
@@ -356,7 +387,7 @@
             <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
 
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">04 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Transparent Governance</h3>
@@ -369,7 +400,7 @@
     </section>
 
     <!-- ========================================================
-         4. OUR CREATIONS — BOUTIQUE SHOWCASE (#live-tools)
+         5. OUR CREATIONS — BOUTIQUE SHOWCASE (#live-tools)
          ======================================================== -->
     <section id="live-tools" class="py-20 sm:py-28 bg-[#FAF7F2] border-b border-[#E5DFD7]">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
@@ -381,7 +412,6 @@
           </p>
         </div>
 
-        <!-- Filter Bar & Search -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#E5DFD7] pb-5">
           <div id="categoryTabs" class="flex flex-wrap items-center justify-center md:justify-start gap-6"></div>
           <div class="w-full md:w-64 relative">
@@ -401,61 +431,40 @@
     </section>
 
     <!-- ========================================================
-         5. ATELIER KINETIC SHOWCASE — 4-CHAPTER CAROUSEL & PIPELINE
+         6. CONNECTED 4-STEP DEPLOYMENT PIPELINE (ALABASTER EDITION)
          ======================================================== -->
-    <section class="py-20 sm:py-24 bg-[#0B0A0C] text-white relative overflow-hidden">
-      <div id="threeChapters" class="absolute inset-0 w-full h-full z-0 opacity-55 pointer-events-none"></div>
-
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
-        <div class="border border-[#C8A464]/35 bg-[#120F12]/90 p-8 sm:p-14 text-center space-y-8 max-w-4xl mx-auto">
-          <div class="space-y-4">
-            <div id="chapterEyebrow" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">Chapter I &middot; Cloud Architecture</div>
-            <h2 id="chapterTitle" class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white transition-all duration-700">ZERO-FRICTION DEPLOYMENT</h2>
-            <p id="chapterDesc" class="font-editorial-serif italic text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-              Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds.
-            </p>
-            <div id="chapterDots" class="flex items-center justify-center gap-2.5 pt-1"></div>
-          </div>
-
-          <!-- Interactive Drag-to-Reveal Sunburst Dial -->
-          <div class="pt-6 border-t border-white/10 space-y-5 max-w-md mx-auto">
-            <div class="relative w-40 h-28 mx-auto flex items-center justify-center">
-              <div id="craftDial" class="w-24 h-24 rounded-full border border-[#C8A464]/60 flex items-center justify-center transition-transform duration-200">
-                <div class="w-16 h-16 rounded-full bg-[#0B0A0C] border border-[#C10016]/70 flex items-center justify-center">
-                  <span id="craftPercent" class="font-editorial-serif italic text-xs text-[#E5C78E]">38%</span>
-                </div>
-              </div>
-            </div>
-            <div class="space-y-2">
-              <input type="range" id="craftSlider" min="0" max="100" value="38" aria-label="Drag to reveal digital craft" class="w-full h-[2px] appearance-none bg-[#C8A464]/35 accent-[#C10016] cursor-ew-resize" />
-              <div class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#C8A464]">Drag to Reveal Craft</div>
-            </div>
-          </div>
+    <section class="py-20 sm:py-24 bg-white border-t border-b border-[#E5DFD7]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <div class="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C10016]">Atelier Architecture</div>
+          <h2 class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">Four-Stage Cloud Craft</h2>
+          <p class="font-editorial-serif italic text-base text-[#595959]">
+            Every static upload moves smoothly from isolated sandbox inspection to live global routing.
+          </p>
         </div>
 
-        <!-- 4-Step Pipeline -->
         <div class="relative">
-          <div class="hidden lg:block pointer-events-none absolute top-7 left-10 right-10 h-[1px] bg-[#C8A464]/35"></div>
+          <div class="hidden lg:block pointer-events-none absolute top-7 left-10 right-10 h-[1px] bg-[#E5DFD7]"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
-              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">01</div>
-              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Console Access</h3>
-              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Authenticate seamlessly inside the hosting studio.</p>
+            <div class="card-3d-wrap samad-card p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464] bg-[#FAF7F2] text-[#1D1C1C] flex items-center justify-center text-xs font-bold tracking-widest">01</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Console Access</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Authenticate seamlessly inside the hosting studio.</p>
             </div>
-            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
-              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">02</div>
-              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Package Upload</h3>
-              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Submit static HTML pages or structured ZIP bundles.</p>
+            <div class="card-3d-wrap samad-card p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464] bg-[#FAF7F2] text-[#1D1C1C] flex items-center justify-center text-xs font-bold tracking-widest">02</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Package Upload</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Submit static HTML pages or structured ZIP bundles.</p>
             </div>
-            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
-              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">03</div>
-              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Sandbox Review</h3>
-              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Verify responsive viewports before publishing live.</p>
+            <div class="card-3d-wrap samad-card p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464] bg-[#FAF7F2] text-[#1D1C1C] flex items-center justify-center text-xs font-bold tracking-widest">03</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Sandbox Review</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Verify responsive viewports before publishing live.</p>
             </div>
-            <div class="card-3d-wrap samad-card-dark p-6 h-full text-center space-y-3">
-              <div class="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">04</div>
-              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Edge Activation</h3>
-              <p class="font-editorial-serif text-sm text-zinc-400 leading-relaxed">Receive an instant public deployment URL immediately.</p>
+            <div class="card-3d-wrap samad-card p-6 h-full text-center space-y-3">
+              <div class="w-12 h-12 mx-auto border border-[#C8A464] bg-[#FAF7F2] text-[#1D1C1C] flex items-center justify-center text-xs font-bold tracking-widest">04</div>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Edge Activation</h3>
+              <p class="font-editorial-serif text-sm text-[#595959] leading-relaxed">Receive an instant public deployment URL immediately.</p>
             </div>
           </div>
         </div>
@@ -463,7 +472,7 @@
     </section>
 
     <!-- ========================================================
-         6. OUR SERVICES — 2-COLUMN BOUTIQUE PLINTH GRID
+         7. OUR SERVICES — 2-COLUMN BOUTIQUE PLINTH GRID
          ======================================================== -->
     <section id="services" class="py-20 sm:py-28 bg-white">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-14">
@@ -523,7 +532,7 @@
     </section>
 
     <!-- ========================================================
-         7. VERIFIED MAISON METRICS STRIP
+         8. VERIFIED MAISON METRICS STRIP
          ======================================================== -->
     <section class="py-16 bg-[#FAF7F2] border-t border-[#E5DFD7]">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -667,7 +676,7 @@
   </footer>
 
   <!-- ========================================================
-       FLOATING ATELIER QUICK-CONTACT & CONCIERGE CONTROLS
+       FLOATING CONCIERGE & CONSOLE LINKS
        ======================================================== -->
   <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
     <a href="https://samad-expo.vercel.app/login" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-white/95 border border-[#1D1C1C] text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D1C1C] hover:bg-[#1D1C1C] hover:text-white backdrop-blur-md shadow-md transition">
@@ -676,6 +685,40 @@
     <a href="https://samad-expo.vercel.app/contact" aria-label="Contact Maison Concierge" title="Contact Maison Concierge" class="w-12 h-12 bg-[#1D1C1C] border border-[#C8A464]/70 text-white hover:bg-[#C10016] hover:border-[#C10016] flex items-center justify-center shadow-[0_12px_30px_rgba(29,28,28,0.28)] transition-all duration-300">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     </a>
+  </div>
+
+  <!-- ========================================================
+       CARTIER INTO-THE-WILD WHITE MIST ABOUT OVERLAY
+       ======================================================== -->
+  <div id="aboutOverlayModal" role="dialog" aria-modal="true" aria-label="About Samad Expo Atelier" class="hidden fixed inset-0 z-[90] h-screen w-screen bg-white/95 backdrop-blur-md flex flex-col justify-between p-6 sm:p-12 overflow-y-auto">
+    <div class="flex items-center justify-between max-w-5xl mx-auto w-full shrink-0">
+      <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8E6E37]">La Maison &middot; Agra, India</span>
+      <button type="button" id="closeAboutOverlayBtn" class="text-[11px] font-bold uppercase tracking-[0.26em] text-[#1D1C1C] hover:text-[#C10016] border-b border-[#1D1C1C] pb-0.5 cursor-pointer transition">
+        Close
+      </button>
+    </div>
+
+    <div class="max-w-2xl mx-auto my-auto py-8 text-center space-y-6">
+      <h2 class="font-editorial-serif italic text-3xl sm:text-5xl text-[#1D1C1C]">Into The Digital Atelier</h2>
+      <p class="font-editorial-serif text-base sm:text-lg text-[#4B4742] leading-relaxed">
+        Samad Expo is a digital engineering house and static cloud platform based in Agra, India &mdash; crafted for effortless publishing, isolated preview sandboxing, and practical browser-native software.
+      </p>
+      <p class="font-editorial-serif italic text-base text-[#595959] leading-relaxed">
+        Every chapter along our alabaster corridor unites precision edge routing, 20/20 security audits, and curated utility creations.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-7">
+        <a href="https://samad-expo.vercel.app/about-company" class="font-editorial-serif italic text-base text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition">
+          Read Maison Profile
+        </a>
+        <a href="https://samad-expo.vercel.app/websites" class="font-editorial-serif italic text-base text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition">
+          Explore All Creations
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center text-[10px] font-bold uppercase tracking-[0.26em] text-[#767676] shrink-0">
+      Samad Expo &middot; Central Digital Headquarters
+    </div>
   </div>
 
   <!-- ========================================================
@@ -751,68 +794,305 @@
       if (q) window.location.href = `https://samad-expo.vercel.app/ecosystem-search?q=${encodeURIComponent(q)}`;
     });
 
-    // Scroll Progress Dot
-    const scrollDot = document.getElementById("scrollDot");
-    window.addEventListener("scroll", () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0 && scrollDot) {
-        scrollDot.style.top = Math.round(Math.min(1, Math.max(0, window.scrollY / total)) * 100) + "%";
-      }
-    }, { passive: true });
+    // About Mist Overlay
+    const aboutOverlay = document.getElementById("aboutOverlayModal");
+    document.getElementById("openAboutOverlayBtn")?.addEventListener("click", () => aboutOverlay?.classList.remove("hidden"));
+    document.getElementById("closeAboutOverlayBtn")?.addEventListener("click", () => aboutOverlay?.classList.add("hidden"));
 
-    // Cursor Gold Glow & Starburst Reveal
-    const cursorShowcase = document.getElementById("cursorShowcase");
-    const cursorGlow = document.getElementById("cursorGlow");
-    const cursorStarburst = document.getElementById("cursorStarburst");
-    cursorShowcase?.addEventListener("mousemove", (e) => {
-      const rect = cursorShowcase.getBoundingClientRect();
-      const px = ((e.clientX - rect.left) / rect.width) * 100;
-      const py = ((e.clientY - rect.top) / rect.height) * 100;
-      cursorGlow.style.opacity = "1";
-      cursorGlow.style.background = `radial-gradient(280px circle at ${px}% ${py}%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%)`;
-      cursorStarburst.style.clipPath = `circle(170px at ${px}% ${py}%)`;
-    });
-    cursorShowcase?.addEventListener("mouseleave", () => {
-      cursorGlow.style.opacity = "0.35";
-      cursorStarburst.style.clipPath = "circle(90px at 50% 50%)";
-    });
-
-    // Live Creations Catalogue (matching Vercel copy & icons)
-    const platforms = [
-      {
-        id: "age",
-        name: "MDK Chrono Age Calculator",
-        category: "Web Applications",
-        description: "A 3D age calculator for exploring age, milestones, and time units.",
-        liveUrl: "https://sabirusmani077.github.io/Age-calculator/",
-        isHosted: false
-      },
-      {
-        id: "convertor",
-        name: "MDK Convertor",
-        category: "File Tools",
-        description: "Free in-browser image and PDF conversion tools.",
-        liveUrl: "https://sabirusmani077.github.io/MDK-Convertor/",
-        isHosted: false
-      },
-      {
-        id: "gcalc",
-        name: "Google Calculator",
-        category: "Web Applications",
-        description: "Modern Google Calculator web application.",
-        liveUrl: "https://google-calculator-omega.vercel.app",
-        isHosted: false
-      },
-      {
-        id: "solar",
-        name: "solar intro",
-        category: "Hosted Sites",
-        description: "test website",
-        liveUrl: "https://samad-expo.vercel.app/sites/solar-intro",
-        isHosted: true
-      }
+    // Into The Wild Corridor Milestones + HUD + Web Audio Soundscape
+    const milestones = [
+      { id: "hosting", kicker: "I · Into The Cloud", title: "Instant Website Hosting", subtitle: "Glide along the Samad Expo cloud engine — deploy static builds with isolated preview sandboxing.", ctaLabel: "Explore Hosting", ctaHref: "https://samad-expo.vercel.app/dashboard", palette: { bg: "#1B1618", accent: "#C8A464", gem: "#C10016" } },
+      { id: "utilities", kicker: "II · Digital Atelier", title: "Precision Web Utilities", subtitle: "Browser-native chronographs, converters, and instant tools sculpted for effortless execution.", ctaLabel: "Discover Utilities", ctaHref: "https://samad-expo.vercel.app/websites", palette: { bg: "#0D241E", accent: "#E5C78E", gem: "#15936F" } },
+      { id: "fables-deploy", kicker: "III · Edge Deployment", title: "Zero-Friction Releases", subtitle: "Submit clean HTML pages or ZIP archives and publish high-speed public links instantaneously.", ctaLabel: "Launch Console", ctaHref: "https://samad-expo.vercel.app/dashboard?action=upload", palette: { bg: "#131F33", accent: "#C8A464", gem: "#3B82F6" } },
+      { id: "architecture", kicker: "IV · Hardened Protocol", title: "20/20 Security & MCP v2", subtitle: "Encrypted authentication, JSON-RPC 2.0 agent gateways, and continuous edge observability.", ctaLabel: "View Services", ctaHref: "https://samad-expo.vercel.app/corporate-services", palette: { bg: "#2B0B10", accent: "#E5C78E", gem: "#C10016" } },
+      { id: "maison", kicker: "V · La Maison Samad Expo", title: "Enter The Digital Catalogue", subtitle: "Continue downward into the alabaster gallery to inspect our creations, relief craft, and studio divisions.", ctaLabel: "Enter Gallery", ctaHref: "#bas-relief", palette: { bg: "#171416", accent: "#C8A464", gem: "#D4AF37" } }
     ];
 
+    const corridorTrack = document.getElementById("corridorTrack");
+    const corridorNodes = document.getElementById("corridorNodes");
+    const telemetryEl = document.getElementById("corridorTelemetry");
+    const trailPctEl = document.getElementById("trailPctLabel");
+    const msKicker = document.getElementById("msKicker");
+    const msTitle = document.getElementById("msTitle");
+    const msSubtitle = document.getElementById("msSubtitle");
+    const msCta = document.getElementById("msCta");
+    const nextLandmarkBtn = document.getElementById("nextLandmarkBtn");
+
+    let activeMilestone = 0;
+    let corridorScrollRatio = 0;
+
+    function jumpToMilestone(idx) {
+      if (!corridorTrack) return;
+      const top = window.scrollY + corridorTrack.getBoundingClientRect().top;
+      const scrollable = Math.max(1, corridorTrack.offsetHeight - window.innerHeight);
+      const ratio = idx / Math.max(1, milestones.length - 1);
+      window.scrollTo({ top: top + scrollable * ratio * 0.96, behavior: "smooth" });
+    }
+
+    function renderCorridorHUD() {
+      const m = milestones[activeMilestone] || milestones[0];
+      if (telemetryEl) telemetryEl.textContent = `Into The Atelier · 0${activeMilestone + 1} / 0${milestones.length}`;
+      if (trailPctEl) trailPctEl.textContent = `${Math.round(corridorScrollRatio * 100)}% Trail`;
+      if (msKicker) msKicker.textContent = m.kicker;
+      if (msTitle) msTitle.textContent = m.title;
+      if (msSubtitle) msSubtitle.textContent = m.subtitle;
+      if (msCta) {
+        msCta.textContent = m.ctaLabel;
+        msCta.href = m.ctaHref;
+      }
+      if (nextLandmarkBtn) {
+        nextLandmarkBtn.onclick = () => {
+          if (activeMilestone < milestones.length - 1) jumpToMilestone(activeMilestone + 1);
+          else document.getElementById("bas-relief")?.scrollIntoView({ behavior: "smooth" });
+        };
+      }
+      if (corridorNodes) {
+        corridorNodes.querySelectorAll("button.ms-node").forEach((el) => el.remove());
+        milestones.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.ariaLabel = `Jump to ${item.title}`;
+          btn.title = item.title;
+          btn.className = `ms-node relative z-10 rounded-full transition-all duration-300 cursor-pointer ${
+            idx === activeMilestone
+              ? "w-4 h-4 border-[1.5px] border-[#1D1C1C] bg-white shadow-[0_0_0_4px_rgba(200,164,100,0.3)]"
+              : "w-2 h-2 bg-[#1D1C1C]/45 hover:bg-[#C10016] hover:scale-125"
+          }`;
+          btn.onclick = () => jumpToMilestone(idx);
+          corridorNodes.appendChild(btn);
+        });
+      }
+    }
+
+    // Sound Toggle (Web Audio API gentle harmonic pad + chimes)
+    let soundOn = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let lastSoundIdx = -1;
+    const soundBtn = document.getElementById("soundToggleBtn");
+    const soundOffIcon = document.getElementById("soundIconOff");
+    const soundOnIcon = document.getElementById("soundIconOn");
+
+    function playChime(idx) {
+      if (!soundOn || !audioCtx || lastSoundIdx === idx) return;
+      lastSoundIdx = idx;
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(notes[idx % notes.length], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.45);
+    }
+
+    soundBtn?.addEventListener("click", () => {
+      if (!soundOn) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) {
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+          [261.63, 392.0, 587.33].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = i === 2 ? "sine" : "triangle";
+            osc.frequency.value = freq;
+            g.gain.value = i === 0 ? 0.032 : 0.018;
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start();
+          });
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        masterGain.gain.linearRampToValueAtTime(0.55, audioCtx.currentTime + 0.6);
+        soundOn = true;
+        soundBtn.classList.remove("line-through", "text-[#1D1C1C]/75");
+        soundBtn.classList.add("text-[#C10016]");
+        soundOffIcon?.classList.add("hidden");
+        soundOnIcon?.classList.remove("hidden");
+        playChime(activeMilestone);
+      } else {
+        if (audioCtx && masterGain) masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+        soundOn = false;
+        soundBtn.classList.add("line-through", "text-[#1D1C1C]/75");
+        soundBtn.classList.remove("text-[#C10016]");
+        soundOffIcon?.classList.remove("hidden");
+        soundOnIcon?.classList.add("hidden");
+      }
+    });
+
+    function updateCorridorScroll() {
+      if (!corridorTrack) return;
+      const rect = corridorTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, corridorTrack.offsetHeight - window.innerHeight);
+      const traveled = Math.min(scrollable, Math.max(0, -rect.top));
+      corridorScrollRatio = traveled / scrollable;
+      const nextIdx = Math.min(milestones.length - 1, Math.floor(corridorScrollRatio * milestones.length * 0.999));
+      if (nextIdx !== activeMilestone) {
+        activeMilestone = nextIdx;
+        playChime(activeMilestone);
+      }
+      renderCorridorHUD();
+    }
+    window.addEventListener("scroll", updateCorridorScroll, { passive: true });
+    window.addEventListener("resize", updateCorridorScroll);
+    renderCorridorHUD();
+
+    // Bas-Relief Watercolor Shader Reveal Canvas
+    (function () {
+      const host = document.getElementById("reliefHost");
+      const mosaicCanvas = document.getElementById("mosaicCanvas");
+      const reliefCanvas = document.getElementById("reliefCanvas");
+      const slider = document.getElementById("craftSlider");
+      const pctEl = document.getElementById("craftPercent");
+      const hintLabel = document.getElementById("brushHintLabel");
+      if (!host || !mosaicCanvas || !reliefCanvas) return;
+
+      function drawMosaic(ctx, w, h) {
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#121012"); bg.addColorStop(0.5, "#1E1410"); bg.addColorStop(1, "#0B1917");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w * 0.5, h * 0.5);
+        for (let i = 0; i < 36; i++) {
+          ctx.rotate((Math.PI * 2) / 36);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-28, -Math.max(w, h)); ctx.lineTo(28, -Math.max(w, h)); ctx.closePath();
+          ctx.fillStyle = i % 3 === 0 ? "rgba(200,164,100,0.34)" : i % 3 === 1 ? "rgba(193,0,22,0.22)" : "rgba(21,147,111,0.2)";
+          ctx.fill();
+        }
+        ctx.restore();
+        const palette = ["#C8A464", "#E5C78E", "#15936F", "#C10016", "#235789"];
+        [{ x: w * 0.14, y: h * 0.24, r: 120, p: 9, rot: 0.2 }, { x: w * 0.86, y: h * 0.22, r: 135, p: 11, rot: 0.5 }, { x: w * 0.2, y: h * 0.78, r: 145, p: 10, rot: -0.3 }, { x: w * 0.82, y: h * 0.76, r: 130, p: 8, rot: 0.8 }, { x: w * 0.5, y: h * 0.5, r: 190, p: 12, rot: 0.1 }].forEach((m, cIdx) => {
+          ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
+          for (let i = 0; i < m.p; i++) {
+            ctx.rotate((Math.PI * 2) / m.p);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(m.r * 0.24, -m.r * 0.58, 0, -m.r); ctx.quadraticCurveTo(-m.r * 0.24, -m.r * 0.58, 0, 0);
+            ctx.fillStyle = palette[(cIdx + i) % palette.length]; ctx.globalAlpha = 0.88; ctx.fill();
+            ctx.strokeStyle = "#F7E6BC"; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      function drawRelief(ctx, w, h) {
+        ctx.fillStyle = "#F5F3EF"; ctx.fillRect(0, 0, w, h);
+        const wash = ctx.createRadialGradient(w * 0.5, h * 0.45, 40, w * 0.5, h * 0.5, w * 0.72);
+        wash.addColorStop(0, "#FFFFFF"); wash.addColorStop(0.65, "#F2EFEA"); wash.addColorStop(1, "#E5E0D8");
+        ctx.fillStyle = wash; ctx.fillRect(0, 0, w, h);
+        [{ x: w * 0.14, y: h * 0.24, r: 120, p: 9, rot: 0.2 }, { x: w * 0.86, y: h * 0.22, r: 135, p: 11, rot: 0.5 }, { x: w * 0.2, y: h * 0.78, r: 145, p: 10, rot: -0.3 }, { x: w * 0.82, y: h * 0.76, r: 130, p: 8, rot: 0.8 }, { x: w * 0.5, y: h * 0.5, r: 190, p: 12, rot: 0.1 }].forEach((m) => {
+          ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
+          ctx.shadowColor = "rgba(120,112,100,0.22)"; ctx.shadowBlur = 18; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 8;
+          for (let i = 0; i < m.p; i++) {
+            ctx.rotate((Math.PI * 2) / m.p);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(m.r * 0.24, -m.r * 0.58, 0, -m.r); ctx.quadraticCurveTo(-m.r * 0.24, -m.r * 0.58, 0, 0);
+            ctx.fillStyle = "#FAF9F7"; ctx.fill(); ctx.strokeStyle = "rgba(190,182,170,0.35)"; ctx.lineWidth = 1; ctx.stroke();
+          }
+          ctx.restore();
+        });
+      }
+
+      function initRelief(pct) {
+        const w = host.clientWidth || 1200;
+        const h = host.clientHeight || 600;
+        mosaicCanvas.width = w; mosaicCanvas.height = h;
+        reliefCanvas.width = w; reliefCanvas.height = h;
+        const mCtx = mosaicCanvas.getContext("2d");
+        const rCtx = reliefCanvas.getContext("2d");
+        if (!mCtx || !rCtx) return;
+        drawMosaic(mCtx, w, h);
+        drawRelief(rCtx, w, h);
+        if (pct > 0) {
+          rCtx.save();
+          rCtx.globalCompositeOperation = "destination-out";
+          const radius = (pct / 100) * Math.max(w, h) * 0.52;
+          const g = rCtx.createRadialGradient(w * 0.22, h * 0.34, radius * 0.15, w * 0.22, h * 0.34, radius);
+          g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.65, "rgba(0,0,0,0.8)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          rCtx.fillStyle = g; rCtx.beginPath(); rCtx.arc(w * 0.22, h * 0.34, radius, 0, Math.PI * 2); rCtx.fill();
+          rCtx.restore();
+        }
+      }
+
+      function bloom(clientX, clientY) {
+        const rect = reliefCanvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * reliefCanvas.width;
+        const y = ((clientY - rect.top) / rect.height) * reliefCanvas.height;
+        const rCtx = reliefCanvas.getContext("2d");
+        if (!rCtx) return;
+        if (hintLabel) hintLabel.textContent = "Atelier Relief Interactive";
+        rCtx.save(); rCtx.globalCompositeOperation = "destination-out";
+        for (let i = 0; i < 3; i++) {
+          const ox = x + (Math.random() - 0.5) * 44;
+          const oy = y + (Math.random() - 0.5) * 44;
+          const rad = 52 + Math.random() * 48;
+          const g = rCtx.createRadialGradient(ox, oy, rad * 0.18, ox, oy, rad);
+          g.addColorStop(0, "rgba(0,0,0,0.42)"); g.addColorStop(0.65, "rgba(0,0,0,0.18)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          rCtx.fillStyle = g; rCtx.beginPath(); rCtx.arc(ox, oy, rad, 0, Math.PI * 2); rCtx.fill();
+        }
+        rCtx.restore();
+      }
+
+      host.addEventListener("mousemove", (e) => bloom(e.clientX, e.clientY));
+      host.addEventListener("touchmove", (e) => { if (e.touches[0]) bloom(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      slider?.addEventListener("input", (e) => {
+        const val = Number(e.target.value);
+        if (pctEl) pctEl.textContent = val + "%";
+        if (hintLabel) hintLabel.textContent = "Atelier Relief Interactive";
+        initRelief(val);
+      });
+      document.getElementById("resetReliefBtn")?.addEventListener("click", () => {
+        if (slider) slider.value = "24";
+        if (pctEl) pctEl.textContent = "24%";
+        initRelief(24);
+      });
+      window.addEventListener("resize", () => initRelief(Number(slider?.value || 28)));
+      initRelief(28);
+    })();
+
+    // Chapters Rotation inside Bas-Relief Placard
+    const chapters = [
+      { eyebrow: "Chapter I · Cloud Architecture", title: "ZERO-FRICTION DEPLOYMENT", desc: "Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds." },
+      { eyebrow: "Chapter II · Security Engineering", title: "20/20 HARDENED DEFENSE", desc: "Server-side role validation, PBKDF2 authentication, and rate-limited forms across every edge route." },
+      { eyebrow: "Chapter III · Browser Utilities", title: "PRACTICAL DIGITAL SUITE", desc: "Chronographs, unit converters, and instant tools engineered for effortless execution inside any browser." },
+      { eyebrow: "Chapter IV · MCP Protocol v2", title: "AI-NATIVE DISCOVERY API", desc: "Structured JSON-RPC 2.0 gateway connecting ecosystem tools directly with automated agent workflows." }
+    ];
+    let activeChapter = 0;
+    const chapterEyebrow = document.getElementById("chapterEyebrow");
+    const chapterTitle = document.getElementById("chapterTitle");
+    const chapterDesc = document.getElementById("chapterDesc");
+    const chapterDots = document.getElementById("chapterDots");
+    function renderChapter() {
+      const ch = chapters[activeChapter];
+      if (chapterEyebrow) chapterEyebrow.textContent = ch.eyebrow;
+      if (chapterTitle) chapterTitle.textContent = ch.title;
+      if (chapterDesc) chapterDesc.textContent = ch.desc;
+      if (!chapterDots) return;
+      chapterDots.innerHTML = "";
+      chapters.forEach((c, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.ariaLabel = `Select ${c.eyebrow}`;
+        dot.className = `h-[2px] transition-all duration-300 cursor-pointer ${idx === activeChapter ? "w-8 bg-[#C10016]" : "w-4 bg-[#D5CEC5] hover:bg-[#C8A464]"}`;
+        dot.onclick = () => { activeChapter = idx; renderChapter(); };
+        chapterDots.appendChild(dot);
+      });
+    }
+    renderChapter();
+    setInterval(() => { activeChapter = (activeChapter + 1) % chapters.length; renderChapter(); }, 4800);
+
+    // Live Creations Catalogue
+    const platforms = [
+      { id: "age", name: "MDK Chrono Age Calculator", category: "Web Applications", description: "A 3D age calculator for exploring age, milestones, and time units.", liveUrl: "https://sabirusmani077.github.io/Age-calculator/", isHosted: false },
+      { id: "convertor", name: "MDK Convertor", category: "File Tools", description: "Free in-browser image and PDF conversion tools.", liveUrl: "https://sabirusmani077.github.io/MDK-Convertor/", isHosted: false },
+      { id: "gcalc", name: "Google Calculator", category: "Web Applications", description: "Modern Google Calculator web application.", liveUrl: "https://google-calculator-omega.vercel.app", isHosted: false },
+      { id: "solar", name: "solar intro", category: "Hosted Sites", description: "test website", liveUrl: "https://samad-expo.vercel.app/sites/solar-intro", isHosted: true }
+    ];
     let activeCategory = "all";
     let searchQuery = "";
     const categories = ["all", "Web Applications", "File Tools", "Hosted Sites"];
@@ -831,7 +1111,6 @@
       modalFrame.src = item.liveUrl;
       previewModal.classList.remove("hidden");
     }
-
     document.getElementById("closeModalBtn")?.addEventListener("click", () => {
       previewModal.classList.add("hidden");
       modalFrame.src = "about:blank";
@@ -844,15 +1123,9 @@
         btn.type = "button";
         btn.textContent = cat === "all" ? "All Creations" : cat;
         btn.className = `pb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] border-b transition-colors cursor-pointer ${
-          activeCategory === cat
-            ? "text-[#C10016] border-[#C10016]"
-            : "text-[#595959] border-transparent hover:text-[#1D1C1C]"
+          activeCategory === cat ? "text-[#C10016] border-[#C10016]" : "text-[#595959] border-transparent hover:text-[#1D1C1C]"
         }`;
-        btn.onclick = () => {
-          activeCategory = cat;
-          renderCategories();
-          renderPlatforms();
-        };
+        btn.onclick = () => { activeCategory = cat; renderCategories(); renderPlatforms(); };
         categoryTabs.appendChild(btn);
       });
     }
@@ -864,16 +1137,13 @@
         const matchQ = !q || item.name.toLowerCase().includes(q) || item.description.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
-
       if (filtered.length === 0) {
         platformsGrid.className = "grid grid-cols-1";
         platformsGrid.innerHTML = '<div class="samad-card p-12 text-center font-editorial-serif italic text-base text-[#595959]">No matching platforms found. Adjust your filter selection above.</div>';
         return;
       }
-
       platformsGrid.className = filtered.length === 1 ? "grid grid-cols-1 max-w-xl mx-auto gap-8" : "grid grid-cols-1 md:grid-cols-2 gap-8";
       platformsGrid.innerHTML = "";
-
       filtered.forEach((item) => {
         const card = document.createElement("div");
         card.className = "card-3d-wrap bg-white border border-[#E5DFD7] hover:border-[#C10016] h-full flex flex-col justify-between transition-colors duration-300 group";
@@ -881,9 +1151,7 @@
           <div class="h-52 bg-gradient-to-b from-[#F4EDE4] to-[#EAE0D3] relative overflow-hidden flex flex-col items-center justify-center p-6 border-b border-[#E5DFD7]">
             <div class="w-20 h-20 rounded-full bg-[#151215] border-2 border-[#C8A464] flex items-center justify-center shadow-[0_14px_30px_rgba(0,0,0,0.22)] group-hover:scale-105 transition-transform duration-500">
               <svg class="w-7 h-7 text-[#C8A464]" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-                ${item.isHosted
-                  ? '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
-                  : '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>'}
+                ${item.isHosted ? '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' : '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>'}
               </svg>
             </div>
             <div class="mt-3 w-28 h-2.5 bg-gradient-to-r from-[#7A0010] via-[#C10016] to-[#7A0010] rounded-full shadow-md"></div>
@@ -907,56 +1175,9 @@
         platformsGrid.appendChild(card);
       });
     }
-
-    toolSearchInput?.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderPlatforms();
-    });
+    toolSearchInput?.addEventListener("input", (e) => { searchQuery = e.target.value; renderPlatforms(); });
     renderCategories();
     renderPlatforms();
-
-    // 4-Chapter Showcase
-    const chapters = [
-      { eyebrow: "Chapter I · Cloud Architecture", title: "ZERO-FRICTION DEPLOYMENT", desc: "Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds." },
-      { eyebrow: "Chapter II · Security Engineering", title: "20/20 HARDENED DEFENSE", desc: "Server-side role validation, PBKDF2 authentication, and rate-limited forms across every edge route." },
-      { eyebrow: "Chapter III · Browser Utilities", title: "PRACTICAL DIGITAL SUITE", desc: "Chronographs, unit converters, and instant tools engineered for effortless execution inside any browser." },
-      { eyebrow: "Chapter IV · MCP Protocol v2", title: "AI-NATIVE DISCOVERY API", desc: "Structured JSON-RPC 2.0 gateway connecting ecosystem tools directly with automated agent workflows." }
-    ];
-    let activeChapter = 0;
-    const chapterEyebrow = document.getElementById("chapterEyebrow");
-    const chapterTitle = document.getElementById("chapterTitle");
-    const chapterDesc = document.getElementById("chapterDesc");
-    const chapterDots = document.getElementById("chapterDots");
-
-    function renderChapter() {
-      const ch = chapters[activeChapter];
-      chapterEyebrow.textContent = ch.eyebrow;
-      chapterTitle.textContent = ch.title;
-      chapterDesc.textContent = ch.desc;
-      chapterDots.innerHTML = "";
-      chapters.forEach((c, idx) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.ariaLabel = `Select ${c.eyebrow}`;
-        dot.className = `h-[2px] transition-all duration-300 cursor-pointer ${idx === activeChapter ? "w-8 bg-[#C10016]" : "w-4 bg-zinc-700 hover:bg-[#C8A464]"}`;
-        dot.onclick = () => { activeChapter = idx; renderChapter(); };
-        chapterDots.appendChild(dot);
-      });
-    }
-    renderChapter();
-    setInterval(() => { activeChapter = (activeChapter + 1) % chapters.length; renderChapter(); }, 4400);
-
-    // Drag-to-Reveal Sunburst Dial
-    const craftSlider = document.getElementById("craftSlider");
-    const craftDial = document.getElementById("craftDial");
-    const craftPercent = document.getElementById("craftPercent");
-    function updateDial(val) {
-      craftPercent.textContent = val + "%";
-      craftDial.style.transform = `rotate(${val * 3.6}deg) scale(${0.85 + (val / 100) * 0.25})`;
-      craftDial.style.background = `conic-gradient(from 0deg, rgba(200,164,100,${0.15 + (val / 100) * 0.65}) ${val * 3.6}deg, rgba(255,255,255,0.04) 0deg)`;
-    }
-    updateDial(38);
-    craftSlider?.addEventListener("input", (e) => updateDial(Number(e.target.value)));
 
     // Dispatch Form Redirect
     document.getElementById("dispatchForm")?.addEventListener("submit", (e) => {
@@ -967,155 +1188,217 @@
         : "https://samad-expo.vercel.app/contact";
     });
 
-    // Three.js 3D WebGL Stages (Hero, Utilities Dark, Chapters Dark)
+    // Three.js Cartier Into The Wild Alabaster Botanical Corridor (ZERO TorusKnot)
     window.addEventListener("load", () => {
-      if (typeof THREE === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (typeof THREE === "undefined") return;
+      const host = document.getElementById("corridorCanvasHost");
+      if (!host) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let renderer;
+      try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" }); } catch { return; }
 
-      function mountThree(containerId, variant) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        let renderer;
-        try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { return; }
+      const w = host.clientWidth || window.innerWidth;
+      const h = host.clientHeight || window.innerHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      renderer.setClearColor(0xfaf9f7, 1);
+      renderer.domElement.style.display = "block";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      host.innerHTML = "";
+      host.appendChild(renderer.domElement);
 
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || 600;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(w, h);
-        renderer.setClearColor(0x000000, 0);
-        renderer.domElement.style.display = "block";
-        renderer.domElement.style.width = "100%";
-        renderer.domElement.style.height = "100%";
-        container.innerHTML = "";
-        container.appendChild(renderer.domElement);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xfaf9f7);
+      scene.fog = new THREE.FogExp2(0xf7f6f4, 0.036);
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-        camera.position.set(0, 0, variant === "hero" ? 8.5 : 10);
+      const camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 130);
+      camera.position.set(0, 1.45, 7);
 
-        scene.add(new THREE.AmbientLight(0xffffff, 1.25));
-        const keyLight = new THREE.DirectionalLight(0xf6e6c2, 2.2);
-        keyLight.position.set(5, 6, 6);
-        scene.add(keyLight);
-        const fillLight = new THREE.DirectionalLight(0xffffff, 1.5);
-        fillLight.position.set(-6, -3, 5);
-        scene.add(fillLight);
-        const rimLight = new THREE.PointLight(0xc10016, 2.8, 24);
-        rimLight.position.set(2, 2, 4);
-        scene.add(rimLight);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xe5e1da, 1.55));
+      const sunLight = new THREE.DirectionalLight(0xfffdf8, 1.45); sunLight.position.set(6, 12, 8); scene.add(sunLight);
+      const rimLight = new THREE.DirectionalLight(0xd9d4cc, 0.85); rimLight.position.set(-8, 4, -10); scene.add(rimLight);
+      const goldSpot = new THREE.PointLight(0xe5c78e, 1.8, 22); goldSpot.position.set(0, 3.2, 2); scene.add(goldSpot);
 
-        const group = new THREE.Group();
-        scene.add(group);
+      // Reflective Water Aisle
+      const waterPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 155, 1, 1),
+        new THREE.MeshPhysicalMaterial({ color: 0xfefefe, roughness: 0.08, metalness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.06 })
+      );
+      waterPlane.rotation.x = -Math.PI / 2;
+      waterPlane.position.set(0, -1.25, -52);
+      scene.add(waterPlane);
 
-        const goldMat = new THREE.MeshPhysicalMaterial({
-          color: 0xc8a464, emissive: 0x3a2a0a, emissiveIntensity: 0.14,
-          metalness: 0.72, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.06
-        });
-        const amberMat = new THREE.MeshPhysicalMaterial({
-          color: 0x9e0014, emissive: 0x3a0007, emissiveIntensity: 0.18,
-          metalness: 0.52, roughness: 0.18, clearcoat: 1.0
-        });
-        const pearlMat = new THREE.MeshPhysicalMaterial({
-          color: 0x181518, metalness: 0.75, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.05
-        });
-        const wireMat = new THREE.MeshBasicMaterial({
-          color: 0xc8a464, wireframe: true, transparent: true, opacity: variant === "hero" ? 0.36 : 0.24
-        });
+      const plasterWhiteMat = new THREE.MeshStandardMaterial({ color: 0xfcfbf9, roughness: 0.82, metalness: 0.04, side: THREE.DoubleSide });
+      const plasterShadowMat = new THREE.MeshStandardMaterial({ color: 0xeae6e0, roughness: 0.88, metalness: 0.02, side: THREE.DoubleSide });
 
-        const meshes = [];
-        if (variant === "hero") {
-          const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.55, 0.42, 160, 28), goldMat);
-          knot.position.set(0.6, 0.2, -1.2);
-          group.add(knot);
-          meshes.push({ mesh: knot, baseY: 0.2, speed: 0.7, amp: 0.25, rx: 0.0022, ry: 0.0038, rz: 0.0012 });
-
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.035, 16, 100), wireMat);
-          ring.position.set(0.6, 0.2, -1.2);
-          ring.rotation.x = Math.PI / 3.2;
-          group.add(ring);
-          meshes.push({ mesh: ring, baseY: 0.2, speed: 0.5, amp: 0.15, rx: -0.0015, ry: 0.0025, rz: 0.003 });
-        }
-
-        const gemConfigs = variant === "hero"
-          ? [
-              { pos: [-3.9, 2.0, -0.5], scale: 0.62, type: "octa", mat: goldMat },
-              { pos: [-2.6, -2.2, 0.2], scale: 0.48, type: "ico", mat: pearlMat },
-              { pos: [3.8, -1.8, -0.4], scale: 0.58, type: "box", mat: amberMat },
-              { pos: [3.6, 2.3, -1.4], scale: 0.72, type: "wire", mat: wireMat },
-              { pos: [-0.8, 2.7, -1.8], scale: 0.42, type: "box", mat: pearlMat }
-            ]
-          : [
-              { pos: [-4.2, 1.5, -1.5], scale: 0.65, type: "octa", mat: goldMat },
-              { pos: [4.0, -1.2, -1.8], scale: 0.75, type: "wire", mat: wireMat },
-              { pos: [2.8, 1.8, -2.2], scale: 0.45, type: "ico", mat: amberMat },
-              { pos: [-2.8, -1.7, -1.2], scale: 0.4, type: "box", mat: pearlMat }
-            ];
-
-        gemConfigs.forEach((cfg, idx) => {
-          let geo;
-          if (cfg.type === "octa") geo = new THREE.OctahedronGeometry(cfg.scale, 0);
-          else if (cfg.type === "ico") geo = new THREE.IcosahedronGeometry(cfg.scale, 0);
-          else if (cfg.type === "wire") geo = new THREE.IcosahedronGeometry(cfg.scale, 1);
-          else geo = new THREE.BoxGeometry(cfg.scale, cfg.scale, cfg.scale);
-          const mesh = new THREE.Mesh(geo, cfg.mat);
-          mesh.position.set(...cfg.pos);
-          group.add(mesh);
-          meshes.push({
-            mesh, baseY: cfg.pos[1], speed: 0.8 + idx * 0.15, amp: 0.22 + (idx % 2) * 0.1,
-            rx: 0.004 * (idx % 2 === 0 ? 1 : -1), ry: 0.0055, rz: 0.002
-          });
-        });
-
-        // Gold Dust Particle Field
-        const particleCount = variant === "hero" ? 85 : 40;
-        const positions = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount; i++) {
-          positions[i * 3] = (Math.random() - 0.5) * 16;
-          positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
-        }
-        const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xe5c78e, size: 0.075, transparent: true, opacity: 0.65 }));
-        group.add(particles);
-
-        const pointer = { x: 0, y: 0 };
-        window.addEventListener("pointermove", (e) => {
-          const rect = container.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-          pointer.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        }, { passive: true });
-
-        window.addEventListener("resize", () => {
-          const rw = container.clientWidth || window.innerWidth;
-          const rh = container.clientHeight || 500;
-          camera.aspect = rw / rh;
-          camera.updateProjectionMatrix();
-          renderer.setSize(rw, rh);
-        });
-
-        const clock = new THREE.Clock();
-        function animate() {
-          const t = clock.getElapsedTime();
-          meshes.forEach((it) => {
-            it.mesh.rotation.x += it.rx;
-            it.mesh.rotation.y += it.ry;
-            it.mesh.rotation.z += it.rz;
-            it.mesh.position.y = it.baseY + Math.sin(t * it.speed) * it.amp;
-          });
-          particles.rotation.y = t * 0.03;
-          particles.rotation.x = Math.sin(t * 0.15) * 0.05;
-          group.rotation.y += (pointer.x * 0.35 - group.rotation.y) * 0.04;
-          group.rotation.x += (-pointer.y * 0.25 - group.rotation.x) * 0.04;
-          renderer.render(scene, camera);
-          requestAnimationFrame(animate);
-        }
-        animate();
+      // Water Lilies
+      const lilyGeo = new THREE.CylinderGeometry(0.68, 0.68, 0.03, 28, 1, false, 0.25, Math.PI * 1.82);
+      for (let i = 0; i < 30; i++) {
+        const lily = new THREE.Mesh(lilyGeo, i % 2 === 0 ? plasterWhiteMat : plasterShadowMat);
+        const side = i % 2 === 0 ? -1 : 1;
+        const scale = 0.65 + (i % 4) * 0.28;
+        lily.scale.set(scale, 1, scale);
+        lily.position.set(side * (1.2 + ((i * 1.7) % 3.4)), -1.22, 4 - i * 3.4);
+        lily.rotation.y = i * 1.1;
+        scene.add(lily);
       }
 
-      mountThree("threeHero", "hero");
-      mountThree("threeDark", "dark");
-      mountThree("threeChapters", "dark");
+      function createBotanicalLeafGeometry(width = 0.78, length = 3.4) {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0);
+        shape.bezierCurveTo(width * 0.45, length * 0.18, width * 0.95, length * 0.44, width * 0.58, length * 0.62);
+        shape.bezierCurveTo(width * 0.85, length * 0.72, width * 0.36, length * 0.88, 0, length);
+        shape.bezierCurveTo(-width * 0.36, length * 0.88, -width * 0.85, length * 0.72, -width * 0.58, length * 0.62);
+        shape.bezierCurveTo(-width * 0.95, length * 0.44, -width * 0.45, length * 0.18, 0, 0);
+        return new THREE.ExtrudeGeometry(shape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 2, curveSegments: 16 });
+      }
+
+      const leafGeo = createBotanicalLeafGeometry(0.76, 3.4);
+      const fronds = [];
+      for (let i = 0; i < 64; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const depthZ = 5.5 - i * 1.68;
+        const bankX = side * (3.55 + (i % 5) * 0.85);
+        const leaf = new THREE.Mesh(leafGeo, i % 3 === 0 ? plasterShadowMat : plasterWhiteMat);
+        const scale = 0.72 + (i % 4) * 0.3;
+        leaf.scale.set(scale, scale, scale);
+        leaf.position.set(bankX, -1.35 + (i % 3) * 0.35, depthZ);
+        const baseRotZ = side * (0.28 + (i % 4) * 0.14);
+        leaf.rotation.set(-0.2 + (i % 3) * 0.08, side * 0.42, baseRotZ);
+        scene.add(leaf);
+        fronds.push({ mesh: leaf, baseRotZ, phase: i * 0.4 });
+      }
+
+      function createPortalTexture(spec) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512; canvas.height = 680;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          const grad = ctx.createLinearGradient(0, 0, 512, 680);
+          grad.addColorStop(0, spec.bg); grad.addColorStop(0.55, "#0D0B0D"); grad.addColorStop(1, spec.bg);
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, 512, 680);
+          ctx.save(); ctx.translate(256, 300);
+          for (let i = 0; i < 24; i++) {
+            ctx.rotate((Math.PI * 2) / 24);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-18, -240); ctx.lineTo(18, -240); ctx.closePath();
+            ctx.fillStyle = i % 2 === 0 ? "rgba(200,164,100,0.14)" : "rgba(255,255,255,0.03)";
+            ctx.fill();
+          }
+          ctx.restore();
+          ctx.strokeStyle = spec.accent; ctx.lineWidth = 3; ctx.strokeRect(36, 36, 440, 608);
+          ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1; ctx.strokeRect(48, 48, 416, 584);
+          const glow = ctx.createRadialGradient(256, 290, 14, 256, 290, 150);
+          glow.addColorStop(0, spec.gem); glow.addColorStop(0.55, "rgba(200,164,100,0.35)"); glow.addColorStop(1, "transparent");
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(256, 290, 150, 0, Math.PI * 2); ctx.fill();
+          ctx.save(); ctx.translate(256, 290);
+          for (let r = 0; r < 2; r++) { ctx.rotate(Math.PI / 4); ctx.strokeStyle = spec.accent; ctx.lineWidth = 2.5; ctx.strokeRect(-72, -72, 144, 144); }
+          ctx.fillStyle = spec.gem; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = spec.accent; ctx.font = "600 18px Georgia, serif"; ctx.textAlign = "center"; ctx.fillText(spec.tag.toUpperCase(), 256, 515);
+          ctx.fillStyle = "#FFFFFF"; ctx.font = "700 28px Georgia, serif"; ctx.fillText(spec.title.toUpperCase(), 256, 560);
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const portals = [];
+      const portalZStops = [-12, -31, -50, -69, -88];
+      milestones.forEach((ms, idx) => {
+        const tex = createPortalTexture({ title: ms.title, tag: ms.kicker, bg: ms.palette.bg, accent: ms.palette.accent, gem: ms.palette.gem });
+        const pGroup = new THREE.Group();
+        const side = idx % 2 === 0 ? -1 : 1;
+        pGroup.position.set(idx === 0 ? -2.95 : side * 2.55, 0.55, portalZStops[idx] || -12 - idx * 19);
+        pGroup.rotation.y = side * -0.14;
+        pGroup.add(new THREE.Mesh(new THREE.BoxGeometry(2.7, 3.6, 0.08), new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.25, metalness: 0.1, clearcoat: 0.85 })));
+        const reflectMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 2.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.18 }));
+        reflectMesh.scale.y = -1; reflectMesh.position.set(0, -2.95, 0.02); pGroup.add(reflectMesh);
+        const fgLeaf = new THREE.Mesh(leafGeo, plasterWhiteMat);
+        fgLeaf.scale.set(0.85, 0.85, 0.85); fgLeaf.position.set(side * 1.15, -1.65, 0.95); fgLeaf.rotation.set(-0.1, side * 0.2, side * 0.35);
+        pGroup.add(fgLeaf);
+        scene.add(pGroup);
+        portals.push({ group: pGroup, baseY: 0.55, phase: idx * 1.3 });
+      });
+
+      // Alabaster Water-Lotus & Concentric Water Ripples
+      const guideGroup = new THREE.Group();
+      const goldMat = new THREE.MeshPhysicalMaterial({ color: 0xc8a464, emissive: 0x3f2e0e, emissiveIntensity: 0.16, metalness: 0.78, roughness: 0.22, clearcoat: 1.0 });
+      const petalGeo = createBotanicalLeafGeometry(0.24, 0.72);
+      for (let p = 0; p < 8; p++) {
+        const petal = new THREE.Mesh(petalGeo, p % 2 === 0 ? plasterWhiteMat : plasterShadowMat);
+        const angle = (p / 8) * Math.PI * 2;
+        petal.position.set(Math.cos(angle) * 0.14, -0.9, Math.sin(angle) * 0.14);
+        petal.rotation.y = -angle; petal.rotation.x = 1.05;
+        guideGroup.add(petal);
+      }
+      const lotusCore = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 18), goldMat);
+      lotusCore.position.y = -0.82;
+      const haloRipple = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.68, 48), new THREE.MeshBasicMaterial({ color: 0xc8a464, transparent: true, opacity: 0.36, side: THREE.DoubleSide }));
+      haloRipple.rotation.x = -Math.PI / 2; haloRipple.position.y = -0.94;
+      const outerRipple = new THREE.Mesh(new THREE.RingGeometry(0.92, 0.96, 48), new THREE.MeshBasicMaterial({ color: 0xd5cec5, transparent: true, opacity: 0.3, side: THREE.DoubleSide }));
+      outerRipple.rotation.x = -Math.PI / 2; outerRipple.position.y = -0.95;
+      guideGroup.add(lotusCore, haloRipple, outerRipple);
+      guideGroup.position.set(0, -0.25, 0.5);
+      scene.add(guideGroup);
+
+      // Alabaster Mist Stardust
+      const dustPos = new Float32Array(140 * 3);
+      for (let i = 0; i < 140; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 18;
+        dustPos[i * 3 + 1] = Math.random() * 6.5 - 0.5;
+        dustPos[i * 3 + 2] = 6 - Math.random() * 105;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+      scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xc8a464, size: 0.065, transparent: true, opacity: 0.5 })));
+
+      const pointer = { x: 0, y: 0 };
+      corridorTrack?.addEventListener("mousemove", (e) => {
+        const rect = corridorTrack.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        pointer.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        const rw = host.clientWidth || window.innerWidth;
+        const rh = host.clientHeight || window.innerHeight;
+        camera.aspect = rw / rh; camera.updateProjectionMatrix(); renderer.setSize(rw, rh);
+      });
+
+      let smoothedScroll = 0, smoothedX = 0, smoothedY = 0;
+      const clock = new THREE.Clock();
+      function renderLoop() {
+        const elapsed = clock.getElapsedTime();
+        smoothedScroll += (corridorScrollRatio - smoothedScroll) * (reduceMotion ? 1 : 0.075);
+        smoothedX += (pointer.x - smoothedX) * 0.06;
+        smoothedY += (pointer.y - smoothedY) * 0.06;
+
+        const targetZ = 7 - smoothedScroll * 86;
+        camera.position.z = targetZ;
+        camera.position.x = smoothedX * 0.72;
+        camera.position.y = 1.45 - smoothedY * 0.28;
+        camera.lookAt(smoothedX * 0.25, 0.25 - smoothedY * 0.12, targetZ - 14);
+        goldSpot.position.set(smoothedX * 2, 3.2, targetZ - 4);
+
+        guideGroup.position.z = targetZ - 6.2;
+        guideGroup.position.x = Math.sin(elapsed * 0.65) * 0.22 + smoothedX * 0.28;
+        guideGroup.position.y = -0.28 + Math.sin(elapsed * 1.2) * 0.04;
+
+        if (!reduceMotion) {
+          guideGroup.rotation.y = elapsed * 0.16;
+          const r1 = 0.88 + (Math.sin(elapsed * 1.8) * 0.5 + 0.5) * 0.48;
+          const r2 = 0.92 + (Math.cos(elapsed * 1.5) * 0.5 + 0.5) * 0.42;
+          haloRipple.scale.set(r1, r1, 1);
+          outerRipple.scale.set(r2, r2, 1);
+          fronds.forEach((f) => { f.mesh.rotation.z = f.baseRotZ + Math.sin(elapsed * 0.7 + f.phase) * 0.035; });
+          portals.forEach((p) => { p.group.position.y = p.baseY + Math.sin(elapsed * 0.9 + p.phase) * 0.09; });
+        }
+        renderer.render(scene, camera);
+        if (!reduceMotion) requestAnimationFrame(renderLoop);
+      }
+      renderLoop();
     });
   </script>
 </body>
