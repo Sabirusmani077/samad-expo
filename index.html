@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="j7N4EKQjh9NpQFnXBGQopLmSeJ8lLXxYPD2E3pndgNA" />
-  <title>Samad Expo — Central Digital Headquarters &amp; Instant Hosting Maison</title>
-  <meta name="description" content="Official digital headquarters of Samad Expo. Instant static website hosting, precision web utilities, and enterprise engineering solutions." />
+  <title>Samad Expo — Parent Corporate Brand &amp; Central Digital Headquarters</title>
+  <meta name="description" content="Official corporate headquarters and digital gateway of Samad Expo. Parent brand for all our businesses, websites, web applications, products, and technology platforms." />
   <link rel="canonical" href="https://sabirusmani077.github.io/samad-expo/" />
   <link rel="icon" href="./public/images/primary-logo.png" />
 
@@ -34,7 +34,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 120px;
+      scroll-padding-top: 130px;
       background: #FFFFFF;
       color: #1D1C1C;
       font-family: var(--font-body);
@@ -46,15 +46,12 @@
       background: #FFFFFF;
       color: #1D1C1C;
       font-family: var(--font-body);
+      letter-spacing: -0.01em;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     ::selection { background: #C10016; color: #FFFFFF; }
-
-    h1, h2, h3, h4, h5, h6, .font-heading {
-      font-family: var(--font-heading);
-    }
 
     .font-editorial-serif {
       font-family: var(--font-cormorant);
@@ -124,17 +121,42 @@
       transition: transform 0.25s ease-out;
     }
 
+    @keyframes samadPreloadSweep {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .animate-samad-preload {
+      transform-origin: left center;
+      animation: samadPreloadSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .hero-fade { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-fade { animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 </head>
-<body data-site-theme="cartier-maison" class="relative min-h-screen flex flex-col bg-white text-[#1D1C1C] antialiased">
+<body data-site-theme="cartier-maison" class="relative min-h-screen flex flex-col bg-white text-[#1D1C1C] antialiased font-sans">
 
   <!-- ========================================================
-       STICKY MAISON HEADER
+       OPENING WHITE VEIL PRELOADER (MATCHING ENTRANCEEXPERIENCE)
+       ======================================================== -->
+  <div id="openingPreloader" aria-hidden="true" class="fixed inset-0 z-[80] bg-white flex flex-col items-center justify-between py-12 px-6 transition-opacity duration-500">
+    <div class="font-editorial-serif italic text-xl text-[#1D1C1C]">Samad Expo</div>
+    <div class="space-y-4 text-center max-w-md">
+      <p class="font-editorial-serif text-xl sm:text-2xl text-[#1D1C1C] leading-snug">
+        Follow the craft to discover <span class="italic">Samad Expo&apos;s</span> digital maison and cloud engine.
+      </p>
+      <div class="w-40 h-[1.5px] bg-[#E5DFD7] overflow-hidden mx-auto">
+        <div class="h-full w-full bg-[#C10016] animate-samad-preload"></div>
+      </div>
+    </div>
+    <div id="preloadPct" class="font-editorial-serif text-xs tracking-[0.25em] text-[#767676]">12</div>
+  </div>
+
+  <!-- ========================================================
+       STICKY 2-TIER CARTIER MAISON HEADER
        ======================================================== -->
   <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E5DFD7]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
@@ -145,7 +167,7 @@
         <a href="#services" class="hover:text-[#C10016] transition">Services</a>
       </div>
 
-      <!-- Mobile Menu Toggle -->
+      <!-- Left Menu Button (Mobile/Tablet) -->
       <div class="flex lg:hidden items-center">
         <button type="button" id="mobileMenuBtn" aria-label="Open menu" class="p-2 text-[#1D1C1C] hover:text-[#C10016] transition cursor-pointer">
           <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
@@ -153,7 +175,7 @@
         </button>
       </div>
 
-      <!-- Centered Editorial Wordmark -->
+      <!-- Centered Editorial Italic Wordmark -->
       <a href="#top" aria-label="Samad Expo Home" class="group flex items-center gap-2.5 shrink-0">
         <img src="./public/images/primary-logo.png" alt="Samad Expo Emblem" class="h-7 w-7 object-contain opacity-90 group-hover:opacity-100 transition" />
         <span class="font-editorial-serif italic text-2xl sm:text-[1.95rem] leading-none text-[#1D1C1C] tracking-tight group-hover:text-[#C10016] transition-colors">
@@ -161,18 +183,23 @@
         </span>
       </a>
 
-      <!-- Right Controls -->
-      <div class="flex items-center justify-end gap-3 min-w-0 lg:min-w-[200px]">
+      <!-- Right Minimal 1px Controls -->
+      <div class="flex items-center justify-end gap-2 sm:gap-3.5 min-w-0 lg:min-w-[200px]">
         <a href="#live-tools" aria-label="Public Directory" title="Public Directory" class="hidden sm:inline-flex p-1.5 text-[#1D1C1C] hover:text-[#C10016] transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         </a>
-        <a href="https://samad-expo.vercel.app/login" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#1D1C1C] bg-white hover:bg-[#1D1C1C] hover:text-white text-[10px] font-bold uppercase tracking-[0.18em] transition">
-          Console
+        <a href="https://samad-expo.vercel.app/login" aria-label="Sign In or Create Account" class="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#1D1C1C] bg-white px-2.5 sm:px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1D1C1C] hover:bg-[#C10016] hover:border-[#C10016] hover:text-white transition-colors shrink-0">
+          <svg class="h-3.5 w-3.5 sm:hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="hidden sm:inline">Sign In</span>
+          <svg class="hidden sm:inline h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
+        <button type="button" id="mobileSearchBtn" aria-label="Toggle Search" class="p-1.5 text-[#1D1C1C] hover:text-[#C10016] transition cursor-pointer lg:hidden">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
       </div>
     </div>
 
-    <!-- Desktop Centered Navigation Row -->
+    <!-- Tier 2: Desktop Centered Category Bar -->
     <div class="hidden lg:block border-t border-[#F0EBE4] bg-white">
       <nav aria-label="Main Navigation" class="mx-auto max-w-7xl px-6 h-11 flex items-center justify-center gap-7">
         <a href="#top" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#C10016] border-b border-[#C10016]">Home</a>
@@ -183,17 +210,36 @@
         <a href="#about" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">The Maison</a>
         <a href="https://samad-expo.vercel.app/blog" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">News</a>
         <a href="https://samad-expo.vercel.app/faq" class="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.16em] pb-1 text-[#1D1C1C] border-b border-transparent hover:text-[#C10016] transition">FAQ</a>
+        <span class="h-3.5 w-[1px] bg-[#D5CEC5]" aria-hidden="true"></span>
+        <button type="button" id="desktopSearchBtn" aria-label="Search Ecosystem" class="text-[#1D1C1C] hover:text-[#C10016] transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
       </nav>
     </div>
 
+    <!-- Hairline Search Bar Overlay -->
+    <div id="headerSearchBar" class="hidden border-t border-[#E5DFD7] bg-[#FAF7F2] px-4 py-4">
+      <form id="headerSearchForm" class="mx-auto max-w-2xl flex items-center gap-3">
+        <svg class="w-4 h-4 text-[#595959] shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="headerSearchInput" placeholder="Search live web tools, services, or hosted sites..." class="flex-1 py-1.5 bg-transparent border-b border-[#1D1C1C] text-xs font-medium text-[#1D1C1C] placeholder:text-[#767676] focus:border-[#C10016] outline-none" />
+        <button type="submit" class="px-5 py-2 bg-[#1D1C1C] hover:bg-[#C10016] text-white text-[10px] font-bold uppercase tracking-[0.2em] transition cursor-pointer shrink-0">Search</button>
+        <button type="button" id="closeSearchBtn" aria-label="Close Search" class="p-1 text-[#595959] hover:text-[#1D1C1C] cursor-pointer text-lg leading-none">&times;</button>
+      </form>
+    </div>
+
     <!-- Mobile Drawer -->
-    <div id="mobileDrawer" class="hidden lg:hidden border-t border-[#E5DFD7] bg-white px-6 py-5 space-y-3 text-xs font-bold uppercase tracking-[0.18em]">
-      <a href="#top" class="block py-1.5 text-[#C10016]">Home</a>
-      <a href="https://samad-expo.vercel.app/dashboard" class="block py-1.5 text-[#1D1C1C]">Hosting Console</a>
-      <a href="#live-tools" class="block py-1.5 text-[#1D1C1C]">Live Tools</a>
-      <a href="#services" class="block py-1.5 text-[#1D1C1C]">Services</a>
-      <a href="#about" class="block py-1.5 text-[#1D1C1C]">The Maison</a>
-      <a href="https://samad-expo.vercel.app/contact" class="block py-1.5 text-[#1D1C1C]">Contact Us</a>
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-[#E5DFD7] bg-white px-5 py-6 shadow-xl">
+      <nav aria-label="Mobile Navigation" class="divide-y divide-[#F0EBE4]">
+        <a href="#top" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C10016]">Home</a>
+        <a href="https://samad-expo.vercel.app/dashboard" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">Hosting Console</a>
+        <a href="#live-tools" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">Live Tools Directory</a>
+        <a href="#services" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">Our Services</a>
+        <a href="https://samad-expo.vercel.app/portfolio" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">Portfolio</a>
+        <a href="#about" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">The Maison &middot; About Us</a>
+        <a href="https://samad-expo.vercel.app/blog" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">News &amp; Announcements</a>
+        <a href="https://samad-expo.vercel.app/faq" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">FAQ</a>
+        <a href="https://samad-expo.vercel.app/contact" class="block py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#1D1C1C] hover:text-[#C10016]">Contact Advisor</a>
+      </nav>
     </div>
   </header>
 
@@ -209,13 +255,13 @@
 
   <main id="top" class="flex-1">
     <!-- ========================================================
-         1. NOCTURNAL CAMPAIGN HERO — INSTANT WEBSITE HOSTING
+         1. NOCTURNAL CAMPAIGN HERO 1 — INSTANT WEBSITE HOSTING
          ======================================================== -->
     <section class="relative isolate overflow-hidden samad-hero-grid min-h-[82vh] flex flex-col justify-end pb-14 sm:pb-20 pt-24 text-white text-center">
       <div id="threeHero" class="absolute inset-0 w-full h-full z-0 opacity-95 pointer-events-none"></div>
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080A] via-[#09080A]/35 to-transparent z-[1]"></div>
 
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
         <div class="hero-fade text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.36em] text-[#C8A464]">
           Maison Samad Expo &middot; Agra, India
         </div>
@@ -243,11 +289,12 @@
     </section>
 
     <!-- ========================================================
-         2. FULL-BLEED EDITORIAL SHOWCASE — BAS-RELIEF CURSOR GOLD REVEAL
+         2. FULL-BLEED EDITORIAL SHOWCASE 2 — BAS-RELIEF CURSOR GOLD REVEAL
          ======================================================== -->
     <section id="cursorShowcase" class="relative isolate overflow-hidden bg-[#130508] min-h-[68vh] flex flex-col justify-end py-16 sm:py-20 text-white text-center border-t border-[#C8A464]/20">
       <div id="threeDark" class="absolute inset-0 w-full h-full z-0 opacity-85 pointer-events-none"></div>
       <div id="cursorGlow" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-500" style="opacity:0.35;background:radial-gradient(280px circle at 50% 50%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%);"></div>
+      <div id="cursorStarburst" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] opacity-40" style="clip-path:circle(90px at 50% 50%);background-image:repeating-conic-gradient(from 0deg at 50% 50%, rgba(229,199,142,0.22) 0deg 12deg, transparent 12deg 24deg);transition:clip-path 0.2s ease-out;"></div>
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(193,0,22,0.18),rgba(10,8,10,0.88)_74%)] z-[1]"></div>
 
       <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
@@ -282,7 +329,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">01 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Practical Innovation</h3>
@@ -291,7 +338,7 @@
             <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
 
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">02 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Reliability &amp; Uptime</h3>
@@ -300,7 +347,7 @@
             <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
 
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">03 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Simplicity &amp; Speed</h3>
@@ -309,7 +356,7 @@
             <div class="h-[1px] w-10 bg-[#C8A464]"></div>
           </div>
 
-          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5 border-t-2 border-t-[#C10016]">
+          <div class="card-3d-wrap samad-card p-7 h-full flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="text-[10px] font-bold uppercase tracking-[0.26em] text-[#C8A464]">04 &middot; Principle</div>
               <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-[#1D1C1C]">Transparent Governance</h3>
@@ -357,11 +404,13 @@
          5. ATELIER KINETIC SHOWCASE — 4-CHAPTER CAROUSEL & PIPELINE
          ======================================================== -->
     <section class="py-20 sm:py-24 bg-[#0B0A0C] text-white relative overflow-hidden">
+      <div id="threeChapters" class="absolute inset-0 w-full h-full z-0 opacity-55 pointer-events-none"></div>
+
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
         <div class="border border-[#C8A464]/35 bg-[#120F12]/90 p-8 sm:p-14 text-center space-y-8 max-w-4xl mx-auto">
           <div class="space-y-4">
             <div id="chapterEyebrow" class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">Chapter I &middot; Cloud Architecture</div>
-            <h2 id="chapterTitle" class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white transition-all duration-500">ZERO-FRICTION DEPLOYMENT</h2>
+            <h2 id="chapterTitle" class="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white transition-all duration-700">ZERO-FRICTION DEPLOYMENT</h2>
             <p id="chapterDesc" class="font-editorial-serif italic text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed">
               Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds.
             </p>
@@ -481,19 +530,31 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
           <div class="space-y-1.5">
             <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">4</div>
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">Live Creations</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959] flex items-center justify-center gap-1.5">
+              <svg class="w-3 h-3 text-[#C10016]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Live Creations</span>
+            </div>
           </div>
           <div class="space-y-1.5">
             <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">2024</div>
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">Established &middot; Agra</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959] flex items-center justify-center gap-1.5">
+              <svg class="w-3 h-3 text-[#C10016]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Established &middot; Agra</span>
+            </div>
           </div>
           <div class="space-y-1.5">
             <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">20/20</div>
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">Security Audited</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959] flex items-center justify-center gap-1.5">
+              <svg class="w-3 h-3 text-[#C10016]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Security Audited</span>
+            </div>
           </div>
           <div class="space-y-1.5">
             <div class="font-editorial-serif italic text-3xl sm:text-4xl text-[#1D1C1C]">MCP v2</div>
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959]">JSON-RPC Endpoint</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#595959] flex items-center justify-center gap-1.5">
+              <svg class="w-3 h-3 text-[#C10016]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>JSON-RPC Endpoint</span>
+            </div>
           </div>
         </div>
       </div>
@@ -530,9 +591,19 @@
         <div class="space-y-4">
           <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">Our Company</h4>
           <ul class="space-y-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#595959]">
-            <li><a href="https://samad-expo.vercel.app/about-company" class="hover:text-[#C10016] transition">About Samad Expo &nearr;</a></li>
+            <li>
+              <a href="https://samad-expo.vercel.app/about-company" class="hover:text-[#C10016] transition inline-flex items-center gap-1">
+                <span>About Samad Expo</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
             <li><a href="https://samad-expo.vercel.app/corporate-services" class="hover:text-[#C10016] transition">Services</a></li>
-            <li><a href="https://samad-expo.vercel.app/careers" class="hover:text-[#C10016] transition">Careers &nearr;</a></li>
+            <li>
+              <a href="https://samad-expo.vercel.app/careers" class="hover:text-[#C10016] transition inline-flex items-center gap-1">
+                <span>Careers</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
             <li><a href="https://samad-expo.vercel.app/partnerships" class="hover:text-[#C10016] transition">Partnerships</a></li>
             <li><a href="https://samad-expo.vercel.app/corporate" class="hover:text-[#C10016] transition">Corporate Overview</a></li>
           </ul>
@@ -544,7 +615,12 @@
             <li><a href="https://samad-expo.vercel.app/terms" class="hover:text-[#C10016] transition">Terms of Use</a></li>
             <li><a href="https://samad-expo.vercel.app/privacy-policy" class="hover:text-[#C10016] transition">Privacy Policy</a></li>
             <li><a href="https://samad-expo.vercel.app/disclaimer" class="hover:text-[#C10016] transition">Disclaimer</a></li>
-            <li><a href="https://maps.app.goo.gl/UnzqY6kZ3i2BRieKA" target="_blank" rel="noopener noreferrer" class="hover:text-[#C10016] transition">Bodla, Agra HQ &nearr;</a></li>
+            <li>
+              <a href="https://maps.app.goo.gl/UnzqY6kZ3i2BRieKA" target="_blank" rel="noopener noreferrer" class="hover:text-[#C10016] transition inline-flex items-center gap-1">
+                <span>Bodla, Agra HQ</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -591,6 +667,18 @@
   </footer>
 
   <!-- ========================================================
+       FLOATING ATELIER QUICK-CONTACT & CONCIERGE CONTROLS
+       ======================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+    <a href="https://samad-expo.vercel.app/login" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-white/95 border border-[#1D1C1C] text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D1C1C] hover:bg-[#1D1C1C] hover:text-white backdrop-blur-md shadow-md transition">
+      Console Sign In
+    </a>
+    <a href="https://samad-expo.vercel.app/contact" aria-label="Contact Maison Concierge" title="Contact Maison Concierge" class="w-12 h-12 bg-[#1D1C1C] border border-[#C8A464]/70 text-white hover:bg-[#C10016] hover:border-[#C10016] flex items-center justify-center shadow-[0_12px_30px_rgba(29,28,28,0.28)] transition-all duration-300">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </a>
+  </div>
+
+  <!-- ========================================================
        SANDBOX PREVIEW MODAL
        ======================================================== -->
   <div id="previewModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
@@ -603,6 +691,7 @@
         <div class="flex items-center gap-3 shrink-0">
           <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1D1C1C] hover:bg-[#C10016] text-white text-[10px] font-bold uppercase tracking-[0.18em] transition">
             <span>Open Live</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
           </a>
           <button type="button" id="closeModalBtn" aria-label="Close preview" class="p-1.5 text-[#595959] hover:text-[#C10016] transition cursor-pointer text-lg leading-none">&times;</button>
         </div>
@@ -612,7 +701,31 @@
   </div>
 
   <script>
-    // Mobile menu toggle
+    // Opening White Veil Preloader
+    (function () {
+      const preloader = document.getElementById("openingPreloader");
+      const pctEl = document.getElementById("preloadPct");
+      if (!preloader) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const alreadySeen = sessionStorage.getItem("samad_expo_intro_seen");
+      if (reduceMotion || alreadySeen) {
+        preloader.style.display = "none";
+        return;
+      }
+      setTimeout(() => { if (pctEl) pctEl.textContent = "48"; }, 220);
+      setTimeout(() => { if (pctEl) pctEl.textContent = "86"; }, 520);
+      setTimeout(() => { if (pctEl) pctEl.textContent = "100"; }, 760);
+      setTimeout(() => {
+        preloader.style.opacity = "0";
+        preloader.style.pointerEvents = "none";
+      }, 950);
+      setTimeout(() => {
+        preloader.style.display = "none";
+        sessionStorage.setItem("samad_expo_intro_seen", "1");
+      }, 1400);
+    })();
+
+    // Mobile Menu & Header Search Toggles
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const mobileDrawer = document.getElementById("mobileDrawer");
     const menuIconOpen = document.getElementById("menuIconOpen");
@@ -623,7 +736,22 @@
       menuIconClose.classList.toggle("hidden");
     });
 
-    // Scroll progress dot
+    const headerSearchBar = document.getElementById("headerSearchBar");
+    const headerSearchInput = document.getElementById("headerSearchInput");
+    function toggleSearch() {
+      headerSearchBar.classList.toggle("hidden");
+      if (!headerSearchBar.classList.contains("hidden")) headerSearchInput?.focus();
+    }
+    document.getElementById("desktopSearchBtn")?.addEventListener("click", toggleSearch);
+    document.getElementById("mobileSearchBtn")?.addEventListener("click", toggleSearch);
+    document.getElementById("closeSearchBtn")?.addEventListener("click", () => headerSearchBar.classList.add("hidden"));
+    document.getElementById("headerSearchForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = headerSearchInput.value.trim();
+      if (q) window.location.href = `https://samad-expo.vercel.app/ecosystem-search?q=${encodeURIComponent(q)}`;
+    });
+
+    // Scroll Progress Dot
     const scrollDot = document.getElementById("scrollDot");
     window.addEventListener("scroll", () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -632,21 +760,24 @@
       }
     }, { passive: true });
 
-    // Cursor gold glow showcase
+    // Cursor Gold Glow & Starburst Reveal
     const cursorShowcase = document.getElementById("cursorShowcase");
     const cursorGlow = document.getElementById("cursorGlow");
+    const cursorStarburst = document.getElementById("cursorStarburst");
     cursorShowcase?.addEventListener("mousemove", (e) => {
       const rect = cursorShowcase.getBoundingClientRect();
       const px = ((e.clientX - rect.left) / rect.width) * 100;
       const py = ((e.clientY - rect.top) / rect.height) * 100;
       cursorGlow.style.opacity = "1";
       cursorGlow.style.background = `radial-gradient(280px circle at ${px}% ${py}%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%)`;
+      cursorStarburst.style.clipPath = `circle(170px at ${px}% ${py}%)`;
     });
     cursorShowcase?.addEventListener("mouseleave", () => {
       cursorGlow.style.opacity = "0.35";
+      cursorStarburst.style.clipPath = "circle(90px at 50% 50%)";
     });
 
-    // Live platforms catalogue
+    // Live Creations Catalogue (matching Vercel copy & icons)
     const platforms = [
       {
         id: "age",
@@ -668,7 +799,7 @@
         id: "gcalc",
         name: "Google Calculator",
         category: "Web Applications",
-        description: "Modern Google Calculator web application with clean UI and complete arithmetic calculations.",
+        description: "Modern Google Calculator web application.",
         liveUrl: "https://google-calculator-omega.vercel.app",
         isHosted: false
       },
@@ -676,7 +807,7 @@
         id: "solar",
         name: "solar intro",
         category: "Hosted Sites",
-        description: "Live static deployment hosted on Samad Expo cloud infrastructure.",
+        description: "test website",
         liveUrl: "https://samad-expo.vercel.app/sites/solar-intro",
         isHosted: true
       }
@@ -765,7 +896,10 @@
             </div>
             <div class="flex flex-wrap items-center justify-center gap-6 pt-2">
               <button type="button" class="preview-btn font-editorial-serif italic text-sm text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition cursor-pointer">Preview Sandbox</button>
-              <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="font-editorial-serif italic text-sm text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition inline-flex items-center gap-1">Launch Creation &nearr;</a>
+              <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="font-editorial-serif italic text-sm text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition inline-flex items-center gap-1">
+                <span>Launch Creation</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              </a>
             </div>
           </div>
         `;
@@ -800,10 +934,10 @@
       chapterTitle.textContent = ch.title;
       chapterDesc.textContent = ch.desc;
       chapterDots.innerHTML = "";
-      chapters.forEach((_, idx) => {
+      chapters.forEach((c, idx) => {
         const dot = document.createElement("button");
         dot.type = "button";
-        dot.ariaLabel = `Select chapter ${idx + 1}`;
+        dot.ariaLabel = `Select ${c.eyebrow}`;
         dot.className = `h-[2px] transition-all duration-300 cursor-pointer ${idx === activeChapter ? "w-8 bg-[#C10016]" : "w-4 bg-zinc-700 hover:bg-[#C8A464]"}`;
         dot.onclick = () => { activeChapter = idx; renderChapter(); };
         chapterDots.appendChild(dot);
@@ -824,7 +958,7 @@
     updateDial(38);
     craftSlider?.addEventListener("input", (e) => updateDial(Number(e.target.value)));
 
-    // Dispatch form redirect
+    // Dispatch Form Redirect
     document.getElementById("dispatchForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("dispatchEmail").value.trim();
@@ -833,76 +967,155 @@
         : "https://samad-expo.vercel.app/contact";
     });
 
-    // Three.js Hero & Dark Stage
+    // Three.js 3D WebGL Stages (Hero, Utilities Dark, Chapters Dark)
     window.addEventListener("load", () => {
       if (typeof THREE === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      function mountThree(containerId, isHero) {
+
+      function mountThree(containerId, variant) {
         const container = document.getElementById(containerId);
         if (!container) return;
         let renderer;
-        try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { return; }
+        try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { return; }
+
         const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || 550;
+        const h = container.clientHeight || 600;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h);
+        renderer.setClearColor(0x000000, 0);
+        renderer.domElement.style.display = "block";
+        renderer.domElement.style.width = "100%";
+        renderer.domElement.style.height = "100%";
+        container.innerHTML = "";
         container.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-        camera.position.set(0, 0, isHero ? 8.5 : 10);
+        camera.position.set(0, 0, variant === "hero" ? 8.5 : 10);
 
         scene.add(new THREE.AmbientLight(0xffffff, 1.25));
         const keyLight = new THREE.DirectionalLight(0xf6e6c2, 2.2);
         keyLight.position.set(5, 6, 6);
         scene.add(keyLight);
+        const fillLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        fillLight.position.set(-6, -3, 5);
+        scene.add(fillLight);
         const rimLight = new THREE.PointLight(0xc10016, 2.8, 24);
         rimLight.position.set(2, 2, 4);
         scene.add(rimLight);
 
         const group = new THREE.Group();
         scene.add(group);
-        const goldMat = new THREE.MeshStandardMaterial({ color: 0xc8a464, metalness: 0.72, roughness: 0.18 });
-        const crimsonMat = new THREE.MeshStandardMaterial({ color: 0x9e0014, metalness: 0.52, roughness: 0.2 });
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0xc8a464, wireframe: true, transparent: true, opacity: isHero ? 0.35 : 0.24 });
 
-        const items = [];
-        if (isHero) {
-          const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.55, 0.42, 128, 24), goldMat);
+        const goldMat = new THREE.MeshPhysicalMaterial({
+          color: 0xc8a464, emissive: 0x3a2a0a, emissiveIntensity: 0.14,
+          metalness: 0.72, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.06
+        });
+        const amberMat = new THREE.MeshPhysicalMaterial({
+          color: 0x9e0014, emissive: 0x3a0007, emissiveIntensity: 0.18,
+          metalness: 0.52, roughness: 0.18, clearcoat: 1.0
+        });
+        const pearlMat = new THREE.MeshPhysicalMaterial({
+          color: 0x181518, metalness: 0.75, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.05
+        });
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0xc8a464, wireframe: true, transparent: true, opacity: variant === "hero" ? 0.36 : 0.24
+        });
+
+        const meshes = [];
+        if (variant === "hero") {
+          const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.55, 0.42, 160, 28), goldMat);
           knot.position.set(0.6, 0.2, -1.2);
           group.add(knot);
-          items.push({ mesh: knot, y: 0.2, rx: 0.0022, ry: 0.0038 });
+          meshes.push({ mesh: knot, baseY: 0.2, speed: 0.7, amp: 0.25, rx: 0.0022, ry: 0.0038, rz: 0.0012 });
+
           const ring = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.035, 16, 100), wireMat);
           ring.position.set(0.6, 0.2, -1.2);
           ring.rotation.x = Math.PI / 3.2;
           group.add(ring);
-          items.push({ mesh: ring, y: 0.2, rx: -0.0015, ry: 0.0025 });
+          meshes.push({ mesh: ring, baseY: 0.2, speed: 0.5, amp: 0.15, rx: -0.0015, ry: 0.0025, rz: 0.003 });
         }
-        [
-          { pos: [-3.9, 1.8, -0.5], g: new THREE.OctahedronGeometry(0.6, 0), m: goldMat },
-          { pos: [3.8, -1.6, -0.4], g: new THREE.BoxGeometry(0.55, 0.55, 0.55), m: crimsonMat },
-          { pos: [3.5, 2.1, -1.4], g: new THREE.IcosahedronGeometry(0.7, 1), m: wireMat }
-        ].forEach((c) => {
-          const m = new THREE.Mesh(c.g, c.m);
-          m.position.set(...c.pos);
-          group.add(m);
-          items.push({ mesh: m, y: c.pos[1], rx: 0.004, ry: 0.005 });
+
+        const gemConfigs = variant === "hero"
+          ? [
+              { pos: [-3.9, 2.0, -0.5], scale: 0.62, type: "octa", mat: goldMat },
+              { pos: [-2.6, -2.2, 0.2], scale: 0.48, type: "ico", mat: pearlMat },
+              { pos: [3.8, -1.8, -0.4], scale: 0.58, type: "box", mat: amberMat },
+              { pos: [3.6, 2.3, -1.4], scale: 0.72, type: "wire", mat: wireMat },
+              { pos: [-0.8, 2.7, -1.8], scale: 0.42, type: "box", mat: pearlMat }
+            ]
+          : [
+              { pos: [-4.2, 1.5, -1.5], scale: 0.65, type: "octa", mat: goldMat },
+              { pos: [4.0, -1.2, -1.8], scale: 0.75, type: "wire", mat: wireMat },
+              { pos: [2.8, 1.8, -2.2], scale: 0.45, type: "ico", mat: amberMat },
+              { pos: [-2.8, -1.7, -1.2], scale: 0.4, type: "box", mat: pearlMat }
+            ];
+
+        gemConfigs.forEach((cfg, idx) => {
+          let geo;
+          if (cfg.type === "octa") geo = new THREE.OctahedronGeometry(cfg.scale, 0);
+          else if (cfg.type === "ico") geo = new THREE.IcosahedronGeometry(cfg.scale, 0);
+          else if (cfg.type === "wire") geo = new THREE.IcosahedronGeometry(cfg.scale, 1);
+          else geo = new THREE.BoxGeometry(cfg.scale, cfg.scale, cfg.scale);
+          const mesh = new THREE.Mesh(geo, cfg.mat);
+          mesh.position.set(...cfg.pos);
+          group.add(mesh);
+          meshes.push({
+            mesh, baseY: cfg.pos[1], speed: 0.8 + idx * 0.15, amp: 0.22 + (idx % 2) * 0.1,
+            rx: 0.004 * (idx % 2 === 0 ? 1 : -1), ry: 0.0055, rz: 0.002
+          });
+        });
+
+        // Gold Dust Particle Field
+        const particleCount = variant === "hero" ? 85 : 40;
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 16;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xe5c78e, size: 0.075, transparent: true, opacity: 0.65 }));
+        group.add(particles);
+
+        const pointer = { x: 0, y: 0 };
+        window.addEventListener("pointermove", (e) => {
+          const rect = container.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          pointer.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener("resize", () => {
+          const rw = container.clientWidth || window.innerWidth;
+          const rh = container.clientHeight || 500;
+          camera.aspect = rw / rh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(rw, rh);
         });
 
         const clock = new THREE.Clock();
         function animate() {
           const t = clock.getElapsedTime();
-          items.forEach((it, i) => {
+          meshes.forEach((it) => {
             it.mesh.rotation.x += it.rx;
             it.mesh.rotation.y += it.ry;
-            it.mesh.position.y = it.y + Math.sin(t * (0.7 + i * 0.15)) * 0.2;
+            it.mesh.rotation.z += it.rz;
+            it.mesh.position.y = it.baseY + Math.sin(t * it.speed) * it.amp;
           });
+          particles.rotation.y = t * 0.03;
+          particles.rotation.x = Math.sin(t * 0.15) * 0.05;
+          group.rotation.y += (pointer.x * 0.35 - group.rotation.y) * 0.04;
+          group.rotation.x += (-pointer.y * 0.25 - group.rotation.x) * 0.04;
           renderer.render(scene, camera);
           requestAnimationFrame(animate);
         }
         animate();
       }
-      mountThree("threeHero", true);
-      mountThree("threeDark", false);
+
+      mountThree("threeHero", "hero");
+      mountThree("threeDark", "dark");
+      mountThree("threeChapters", "dark");
     });
   </script>
 </body>
