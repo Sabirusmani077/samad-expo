@@ -1730,6 +1730,26 @@ body[data-site-theme="premium"] .skip-link:focus-visible {
   background-size: 100% 100%, 64px 64px, 64px 64px;
 }
 
+/* Cartier Into The Wild Alabaster White Mist Backdrop */
+.samad-alabaster-stage {
+  background-color: #FAF9F7;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 45%, rgba(255, 255, 255, 0.96), rgba(240, 237, 232, 0.85) 75%);
+}
+
+@keyframes wildTextWipe {
+  0% { background-position-x: 100%; }
+  100% { background-position-x: 0%; }
+}
+
+.landmark-wipe-text {
+  background: linear-gradient(90deg, #1D1C1C 0%, #1D1C1C 45%, #8E6E37 52%, #1D1C1C 60%, #1D1C1C 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wildTextWipe 6.5s ease-in-out infinite alternate;
+}
+
 /* Unified Luxury Cartier Obsidian & Champagne Admin Shell */
 .admin-dark-shell {
   background-color: #0B0A0C;

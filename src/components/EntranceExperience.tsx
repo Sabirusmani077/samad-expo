@@ -38,12 +38,8 @@ export function EntranceExperience({ onOpenAuth }: EntranceExperienceProps) {
       const fadeTimer = setTimeout(() => setPreloaderFading(true), 950);
       const hideTimer = setTimeout(() => {
         setShowPreloader(false);
-      }, 1400);
-
-      const popupTimer = setTimeout(() => {
-        setShowPopup(true);
         sessionStorage.setItem("samad_expo_intro_seen", "1");
-      }, 4200);
+      }, 1400);
 
       return () => {
         clearTimeout(step1);
@@ -51,7 +47,6 @@ export function EntranceExperience({ onOpenAuth }: EntranceExperienceProps) {
         clearTimeout(step3);
         clearTimeout(fadeTimer);
         clearTimeout(hideTimer);
-        clearTimeout(popupTimer);
       };
     }
   }, []);

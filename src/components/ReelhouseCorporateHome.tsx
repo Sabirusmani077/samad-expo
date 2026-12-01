@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  ArrowRight,
   UploadCloud,
   Globe,
   Monitor,
@@ -16,7 +16,8 @@ import {
   X,
 } from "lucide-react";
 import { publicWebsiteUrl } from "@/lib/corporate-public";
-import { ThreeHeroCanvas } from "@/components/ThreeHeroCanvas";
+import { IntoTheWildCorridor } from "@/components/IntoTheWildCorridor";
+import { BasReliefRevealCanvas } from "@/components/BasReliefRevealCanvas";
 import { Card3D } from "@/components/Card3D";
 import { EntranceExperience } from "@/components/EntranceExperience";
 import { AuthModal } from "@/components/AuthModal";
@@ -48,29 +49,6 @@ interface UnifiedPlatformCard {
   profileHref: string;
   isHostedSite: boolean;
 }
-
-const showcaseChapters = [
-  {
-    eyebrow: "Chapter I · Cloud Architecture",
-    title: "ZERO-FRICTION DEPLOYMENT",
-    desc: "Upload static HTML packages or ZIP bundles cleanly and publish isolated public links in seconds.",
-  },
-  {
-    eyebrow: "Chapter II · Security Engineering",
-    title: "20/20 HARDENED DEFENSE",
-    desc: "Server-side role validation, PBKDF2 authentication, and rate-limited forms across every edge route.",
-  },
-  {
-    eyebrow: "Chapter III · Browser Utilities",
-    title: "PRACTICAL DIGITAL SUITE",
-    desc: "Chronographs, unit converters, and instant tools engineered for effortless execution inside any browser.",
-  },
-  {
-    eyebrow: "Chapter IV · MCP Protocol v2",
-    title: "AI-NATIVE DISCOVERY API",
-    desc: "Structured JSON-RPC 2.0 gateway connecting ecosystem tools directly with automated agent workflows.",
-  },
-];
 
 function useAnimatedCounter(target: number, start: boolean, durationMs = 1100) {
   const [value, setValue] = useState(target);
@@ -120,25 +98,9 @@ export function ReelhouseCorporateHome({
   const [projectCategory, setProjectCategory] = useState("all");
   const [previewSite, setPreviewSite] = useState<UnifiedPlatformCard | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [aboutOverlayOpen, setAboutOverlayOpen] = useState(false);
 
   const [statsVisible, setStatsVisible] = useState(false);
-  const [activeChapter, setActiveChapter] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [dragReveal, setDragReveal] = useState(38);
-  const [cursorBrush, setCursorBrush] = useState({ x: 50, y: 50, active: false });
-
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        setScrollProgress(Math.min(1, Math.max(0, window.scrollY / total)));
-      }
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Deduplicate real websites + non-personal public hosted projects (zero owner/founder exposure)
   const unifiedPlatforms = useMemo<UnifiedPlatformCard[]>(() => {
@@ -211,20 +173,6 @@ export function ReelhouseCorporateHome({
       return matchesCat && matchesQuery;
     });
   }, [unifiedPlatforms, projectCategory, toolSearch]);
-
-  // Smooth auto-dissolving chapter rotation
-  useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const timer = setInterval(() => {
-      setActiveChapter((prev) => (prev + 1) % showcaseChapters.length);
-    }, 4400);
-    return () => clearInterval(timer);
-  }, []);
 
   // GSAP scroll-reveal choreography
   useEffect(() => {
@@ -325,140 +273,24 @@ export function ReelhouseCorporateHome({
         ];
 
   const primaryHostingService = services[0];
-  const currentChapter = showcaseChapters[activeChapter];
 
   return (
     <div ref={rootRef} className="min-h-screen bg-white text-[#1D1C1C]">
-      {/* Opening Gallery Curtain + Consultation Advisor Modal */}
+      {/* Opening Gallery Curtain + Consultation Concierge */}
       <EntranceExperience onOpenAuth={() => setAuthModalOpen(true)} />
 
-      {/* Cartier Into-The-Wild Left-Edge Scroll Progress Track */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed left-5 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col items-center gap-1.5"
-      >
-        <div className="relative h-44 w-4 flex justify-center">
-          <div className="h-full border-l border-dashed border-[#C8A464]/60" />
-          <div
-            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-[1.5px] border-[#C10016] bg-white shadow-xs transition-all duration-150"
-            style={{ top: `${Math.round(scrollProgress * 100)}%` }}
-          />
-          <span className="absolute top-[25%] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C8A464]" />
-          <span className="absolute top-[60%] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C8A464]" />
-        </div>
-      </div>
+      {/* ========================================================
+          1 & 2. CARTIER INTO THE WILD — SCROLL-DRIVEN 3D ALABASTER CORRIDOR
+          ======================================================== */}
+      <IntoTheWildCorridor
+        onOpenAbout={() => setAboutOverlayOpen(true)}
+        onOpenAuth={() => setAuthModalOpen(true)}
+      />
 
       {/* ========================================================
-          1. CARTIER NOCTURNAL CAMPAIGN HERO 1 — INSTANT WEBSITE HOSTING
+          3. CUT-PAPER BAS-RELIEF + WATERCOLOR SHADER REVEAL STAGE
           ======================================================== */}
-      <section className="relative isolate overflow-hidden samad-hero-grid min-h-[82vh] flex flex-col justify-end pb-14 sm:pb-20 pt-24 text-white text-center">
-        <ThreeHeroCanvas
-          variant="hero"
-          className="absolute inset-0 w-full h-full z-0 opacity-95"
-        />
-
-        {/* Nocturnal Velvet Gradient Scrim for Cartier Bottom Typography Contrast */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09080A] via-[#09080A]/35 to-transparent z-[1]" />
-
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
-          <div className="hero-stagger text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.36em] text-[#C8A464]">
-            Maison Samad Expo &middot; Agra, India
-          </div>
-
-          <h1 className="hero-stagger text-3xl sm:text-5xl lg:text-[3.5rem] font-bold uppercase tracking-[0.16em] leading-tight text-white">
-            Instant Website Hosting
-          </h1>
-
-          <p className="hero-stagger font-editorial-serif italic text-lg sm:text-xl text-zinc-200 max-w-xl mx-auto leading-relaxed">
-            {profile?.mission ||
-              "Upload static builds, inspect responsive sandboxes, and publish live web platforms with precision architecture."}
-          </p>
-
-          <div className="hero-stagger pt-3 flex flex-wrap items-center justify-center gap-6">
-            <Link
-              href="/dashboard"
-              className="btn-maison-light px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.24em]"
-            >
-              Discover Hosting
-            </Link>
-
-            <a
-              href="#live-tools"
-              className="font-editorial-serif italic text-base text-white border-b border-white/60 hover:border-[#C8A464] hover:text-[#E5C78E] pb-0.5 transition"
-            >
-              Explore Creations
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="font-editorial-serif italic text-base text-zinc-300 border-b border-transparent hover:border-white hover:text-white pb-0.5 transition cursor-pointer"
-            >
-              Console Sign In
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================
-          2. FULL-BLEED EDITORIAL SHOWCASE 2 — BAS-RELIEF CURSOR GOLD REVEAL
-          ======================================================== */}
-      <section
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const px = ((e.clientX - rect.left) / rect.width) * 100;
-          const py = ((e.clientY - rect.top) / rect.height) * 100;
-          setCursorBrush({ x: px, y: py, active: true });
-        }}
-        onMouseLeave={() => setCursorBrush((prev) => ({ ...prev, active: false }))}
-        className="reveal-section relative isolate overflow-hidden bg-[#130508] min-h-[68vh] flex flex-col justify-end py-16 sm:py-20 text-white text-center border-t border-[#C8A464]/20"
-      >
-        <ThreeHeroCanvas
-          variant="dark"
-          className="absolute inset-0 w-full h-full z-0 opacity-85"
-        />
-
-        {/* Cartier Into-The-Wild Interactive Cursor Gold-Leaf Reveal Layer */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-500"
-          style={{
-            opacity: cursorBrush.active ? 1 : 0.35,
-            background: `radial-gradient(280px circle at ${cursorBrush.x}% ${cursorBrush.y}%, rgba(200,164,100,0.28), rgba(193,0,22,0.16) 45%, transparent 72%)`,
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] opacity-40"
-          style={{
-            clipPath: `circle(${cursorBrush.active ? 170 : 90}px at ${cursorBrush.x}% ${cursorBrush.y}%)`,
-            backgroundImage:
-              "repeating-conic-gradient(from 0deg at 50% 50%, rgba(229,199,142,0.22) 0deg 12deg, transparent 12deg 24deg)",
-            transition: "clip-path 0.2s ease-out",
-          }}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(193,0,22,0.18),rgba(10,8,10,0.88)_74%)] z-[1]" />
-
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
-          <div className="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">
-            Curated Web Software &middot; Move Cursor to Reveal
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white">
-            Precision Digital Utilities
-          </h2>
-          <p className="font-editorial-serif italic text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl mx-auto">
-            Browser-native calculators, file converters, and fast utility applications built with clean engineering and effortless execution.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/websites"
-              className="btn-maison-light inline-block px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.24em]"
-            >
-              Discover Utilities
-            </Link>
-          </div>
-        </div>
-      </section>
+      <BasReliefRevealCanvas />
 
       {/* ========================================================
           3. PURE GALLERY WHITE BAND — THE MAISON & CORE VALUES
@@ -624,79 +456,24 @@ export function ReelhouseCorporateHome({
       </section>
 
       {/* ========================================================
-          5. ATELIER KINETIC SHOWCASE — 4-CHAPTER CAROUSEL & HOSTING PIPELINE
+          5. CONNECTED 4-STEP DEPLOYMENT PIPELINE (ALABASTER EDITION)
           ======================================================== */}
-      <section className="reveal-section py-20 sm:py-24 bg-[#0B0A0C] text-white relative overflow-hidden">
-        <ThreeHeroCanvas variant="dark" className="opacity-55" />
-
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
-          {/* Auto-Dissolving Chapter Spotlight + Cartier Into-The-Wild Drag-to-Reveal Crest */}
-          <div className="border border-[#C8A464]/35 bg-[#120F12]/90 p-8 sm:p-14 text-center space-y-8 max-w-4xl mx-auto">
-            <div className="space-y-4">
-              <div className="text-[10px] font-bold uppercase tracking-[0.34em] text-[#C8A464]">
-                {currentChapter.eyebrow}
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-white transition-all duration-700">
-                {currentChapter.title}
-              </h2>
-              <p className="font-editorial-serif italic text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-                {currentChapter.desc}
-              </p>
-              <div className="flex items-center justify-center gap-2.5 pt-1">
-                {showcaseChapters.map((ch, idx) => (
-                  <button
-                    key={ch.eyebrow}
-                    type="button"
-                    onClick={() => setActiveChapter(idx)}
-                    aria-label={`Select ${ch.eyebrow}`}
-                    className={`h-[2px] transition-all duration-300 cursor-pointer ${
-                      idx === activeChapter
-                        ? "w-8 bg-[#C10016]"
-                        : "w-4 bg-zinc-700 hover:bg-[#C8A464]"
-                    }`}
-                  />
-                ))}
-              </div>
+      <section className="reveal-section py-20 sm:py-24 bg-white border-t border-b border-[#E5DFD7]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#C10016]">
+              Atelier Architecture
             </div>
-
-            {/* Interactive Drag-to-Reveal Cartier Marquetry Sunburst Dial */}
-            <div className="pt-6 border-t border-white/10 space-y-5 max-w-md mx-auto">
-              <div className="relative w-40 h-28 mx-auto flex items-center justify-center">
-                <div
-                  className="w-24 h-24 rounded-full border border-[#C8A464]/60 flex items-center justify-center transition-transform duration-200"
-                  style={{
-                    transform: `rotate(${dragReveal * 3.6}deg) scale(${0.85 + (dragReveal / 100) * 0.25})`,
-                    background: `conic-gradient(from 0deg, rgba(200,164,100,${0.15 + (dragReveal / 100) * 0.65}) ${dragReveal * 3.6}deg, rgba(255,255,255,0.04) 0deg)`,
-                  }}
-                >
-                  <div className="w-16 h-16 rounded-full bg-[#0B0A0C] border border-[#C10016]/70 flex items-center justify-center">
-                    <span className="font-editorial-serif italic text-xs text-[#E5C78E]">
-                      {dragReveal}%
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={dragReveal}
-                  onChange={(e) => setDragReveal(Number(e.target.value))}
-                  aria-label="Drag to reveal digital craft"
-                  className="w-full h-[2px] appearance-none bg-[#C8A464]/35 accent-[#C10016] cursor-ew-resize"
-                />
-                <div className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#C8A464]">
-                  Drag to Reveal Craft
-                </div>
-              </div>
-            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-[#1D1C1C]">
+              Four-Stage Cloud Craft
+            </h2>
+            <p className="font-editorial-serif italic text-base text-[#595959]">
+              Every static upload moves smoothly from isolated sandbox inspection to live global routing.
+            </p>
           </div>
 
-          {/* Connected 4-Step Deployment Pipeline */}
           <div className="relative">
-            <div className="hidden lg:block pointer-events-none absolute top-7 left-10 right-10 h-[1px] bg-[#C8A464]/35" />
+            <div className="hidden lg:block pointer-events-none absolute top-7 left-10 right-10 h-[1px] bg-[#E5DFD7]" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
               {[
@@ -722,14 +499,14 @@ export function ReelhouseCorporateHome({
                 },
               ].map((step) => (
                 <Card3D key={step.num} intensity={5}>
-                  <div className="samad-card-dark p-6 h-full text-center space-y-3">
-                    <div className="w-12 h-12 mx-auto border border-[#C8A464]/60 bg-[#0B0A0C] text-[#C8A464] flex items-center justify-center text-xs font-bold tracking-widest">
+                  <div className="samad-card p-6 h-full text-center space-y-3">
+                    <div className="w-12 h-12 mx-auto border border-[#C8A464] bg-[#FAF7F2] text-[#1D1C1C] flex items-center justify-center text-xs font-bold tracking-widest">
                       {step.num}
                     </div>
-                    <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#1D1C1C]">
                       {step.title}
                     </h3>
-                    <p className="font-editorial-serif text-sm text-zinc-400 leading-relaxed">
+                    <p className="font-editorial-serif text-sm text-[#595959] leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
@@ -851,6 +628,65 @@ export function ReelhouseCorporateHome({
         onClose={() => setAuthModalOpen(false)}
         initialMode="login"
       />
+
+      {/* Cartier Into-The-Wild White Mist ABOUT Overlay (portaled to document.body) */}
+      {aboutOverlayOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="About Samad Expo Atelier"
+            className="fixed inset-0 z-[90] h-screen w-screen bg-white/95 backdrop-blur-md flex flex-col justify-between p-6 sm:p-12 overflow-y-auto"
+          >
+            <div className="flex items-center justify-between max-w-5xl mx-auto w-full shrink-0">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8E6E37]">
+                La Maison &middot; Agra, India
+              </span>
+              <button
+                type="button"
+                onClick={() => setAboutOverlayOpen(false)}
+                className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#1D1C1C] hover:text-[#C10016] border-b border-[#1D1C1C] pb-0.5 cursor-pointer transition"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="max-w-2xl mx-auto my-auto py-8 text-center space-y-6">
+              <h2 className="font-editorial-serif italic text-3xl sm:text-5xl text-[#1D1C1C]">
+                Into The Digital Atelier
+              </h2>
+              <p className="font-editorial-serif text-base sm:text-lg text-[#4B4742] leading-relaxed">
+                {profile?.about ||
+                  "Samad Expo is a digital engineering house and static cloud platform based in Agra, India — crafted for effortless publishing, isolated preview sandboxing, and practical browser-native software."}
+              </p>
+              <p className="font-editorial-serif italic text-base text-[#595959] leading-relaxed">
+                Every chapter along our alabaster corridor unites precision edge routing, 20/20 security audits, and curated utility creations.
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-7">
+                <Link
+                  href="/about-company"
+                  onClick={() => setAboutOverlayOpen(false)}
+                  className="font-editorial-serif italic text-base text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition"
+                >
+                  Read Maison Profile
+                </Link>
+                <Link
+                  href="/websites"
+                  onClick={() => setAboutOverlayOpen(false)}
+                  className="font-editorial-serif italic text-base text-[#1D1C1C] border-b border-[#1D1C1C] hover:text-[#C10016] hover:border-[#C10016] pb-0.5 transition"
+                >
+                  Explore All Creations
+                </Link>
+              </div>
+            </div>
+
+            <div className="text-center text-[10px] font-bold uppercase tracking-[0.26em] text-[#767676] shrink-0">
+              Samad Expo &middot; Central Digital Headquarters
+            </div>
+          </div>,
+          document.body
+        )}
 
       {previewSite && (
         <div
