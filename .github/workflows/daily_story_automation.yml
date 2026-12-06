@@ -42,6 +42,7 @@ jobs:
           IG_USER_ID: "30117369684532329"
           IG_ACCOUNT_SLUG: "instagram_hurry-buri"
           VIDEO_URL: "https://samad-expo.vercel.app/story_video.mp4"
+          FORCE_PUBLISH: ${{ github.event.inputs.force || 'false' }}
         run: |
           python scripts/publish_daily_story.py
 

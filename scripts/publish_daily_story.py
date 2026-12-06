@@ -10,7 +10,8 @@ COMPOSIO_API_KEY = os.environ.get("COMPOSIO_API_KEY", "ck__T_ze5xVZbUYRsXeBeAl")
 IG_USER_ID = os.environ.get("IG_USER_ID", "30117369684532329")
 IG_ACCOUNT_SLUG = os.environ.get("IG_ACCOUNT_SLUG", "instagram_hurry-buri")
 VIDEO_URL = os.environ.get("VIDEO_URL", "https://samad-expo.vercel.app/story_video.mp4")
-FALLBACK_VIDEO_URL = "https://backend.composio.dev/api/v3/sl/P1t41K094e"
+FALLBACK_VIDEO_URL = "https://raw.githubusercontent.com/Sabirusmani077/samad-expo/main/public/story_video.mp4"
+FORCE_PUBLISH = os.environ.get("FORCE_PUBLISH", "false").lower() == "true" or "--force" in sys.argv
 LOG_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "story_log.json")
 
 def call_composio_mcp(tool_slug, arguments, call_id=1):
@@ -82,7 +83,7 @@ def main():
     print(f"[{datetime.now()}] Starting 365-Day Instagram Story Autonomous Publisher...")
     
     # Check if already posted today
-    if check_already_posted_today():
+    if not FORCE_PUBLISH and check_already_posted_today():
         print("Story already published for today! Skipping duplicate run.")
         return
 
@@ -150,7 +151,7 @@ def main():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "status": "SUCCESS",
         "story_id": story_id,
-        "account": "@samad_expo_07",
+        "account": "@aadhakh_07",
         "video_url": active_url
     }
     record_log(log_entry)
