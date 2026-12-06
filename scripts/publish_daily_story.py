@@ -9,7 +9,7 @@ COMPOSIO_URL = "https://connect.composio.dev/mcp"
 COMPOSIO_API_KEY = os.environ.get("COMPOSIO_API_KEY", "ck__T_ze5xVZbUYRsXeBeAl")
 IG_USER_ID = os.environ.get("IG_USER_ID", "30117369684532329")
 IG_ACCOUNT_SLUG = os.environ.get("IG_ACCOUNT_SLUG", "instagram_hurry-buri")
-VIDEO_URL = os.environ.get("VIDEO_URL", "https://samad-expo.vercel.app/story_video.mp4")
+VIDEO_URL = os.environ.get("VIDEO_URL", "https://sabirusmani077.github.io/samad-expo/story_video.mp4")
 FALLBACK_VIDEO_URL = "https://raw.githubusercontent.com/Sabirusmani077/samad-expo/main/public/story_video.mp4"
 FORCE_PUBLISH = os.environ.get("FORCE_PUBLISH", "false").lower() == "true" or "--force" in sys.argv
 LOG_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "story_log.json")

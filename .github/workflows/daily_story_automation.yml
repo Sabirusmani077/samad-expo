@@ -41,7 +41,7 @@ jobs:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY || 'ck__T_ze5xVZbUYRsXeBeAl' }}
           IG_USER_ID: "30117369684532329"
           IG_ACCOUNT_SLUG: "instagram_hurry-buri"
-          VIDEO_URL: "https://samad-expo.vercel.app/story_video.mp4"
+          VIDEO_URL: "https://sabirusmani077.github.io/samad-expo/story_video.mp4"
           FORCE_PUBLISH: ${{ github.event.inputs.force || 'false' }}
         run: |
           python scripts/publish_daily_story.py
