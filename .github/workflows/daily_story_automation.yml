@@ -2,13 +2,25 @@ name: 365-Day Instagram Story Automation (Laptop-Free Cloud Cron)
 
 on:
   schedule:
-    # Runs every day at 10:00 AM IST (04:30 UTC) 365 days a year
-    - cron: '30 4 * * *'
+    # Staggered non-congested IST slots (09:37 AM - 05:43 PM IST) so GitHub cron delays/drops never miss a day.
+    # Once today's IST date succeeds, all subsequent slots exit in ~2s via precheck.
+    - cron: '7 4 * * *'    # 09:37 AM IST
+    - cron: '23 4 * * *'   # 09:53 AM IST
+    - cron: '43 4 * * *'   # 10:13 AM IST
+    - cron: '13 5 * * *'   # 10:43 AM IST
+    - cron: '47 5 * * *'   # 11:17 AM IST
+    - cron: '29 6 * * *'   # 11:59 AM IST
+    - cron: '17 7 * * *'   # 12:47 PM IST
+    - cron: '37 8 * * *'   # 02:07 PM IST
+    - cron: '17 10 * * *'  # 03:47 PM IST
+    - cron: '13 12 * * *'  # 05:43 PM IST
   workflow_dispatch:
     inputs:
       force:
         description: "Force publish even if already posted today? (true/false)"
         default: "false"
+  repository_dispatch:
+    types: [trigger-daily-story]
 
 concurrency:
   group: instagram-story-cron
@@ -26,17 +38,37 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Fast IST Precheck (Skip if already published today)
+        id: precheck
+        env:
+          FORCE_PUBLISH: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          python3 -c "
+          import json, datetime, os
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today = datetime.datetime.now(ist).date().isoformat()
+          force = os.environ.get('FORCE_PUBLISH', 'false').lower() == 'true'
+          logs = json.load(open('data/story_log.json', 'r', encoding='utf-8')) if os.path.exists('data/story_log.json') else []
+          done = (not force) and any(x.get('date') == today and x.get('status') == 'SUCCESS' for x in logs)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'skip={\"true\" if done else \"false\"}\n')
+          print(f'IST date={today}, force={force}, already_done={done}')
+          "
+
       - name: Set up Python 3.12
+        if: steps.precheck.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install Dependencies
+        if: steps.precheck.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install requests
 
       - name: Run Daily Story Publisher
+        if: steps.precheck.outputs.skip != 'true'
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY || 'ck__T_ze5xVZbUYRsXeBeAl' }}
           IG_USER_ID: "30117369684532329"
@@ -47,7 +79,7 @@ jobs:
           python scripts/publish_daily_story.py
 
       - name: Commit & Push 365-Day Story Ledger
-        if: always()
+        if: always() && steps.precheck.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
